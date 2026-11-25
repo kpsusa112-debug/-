@@ -1389,7 +1389,7 @@ function _renderHomeBase() {
   BEANS.forEach(b=>bc[b]=0);
   baseOrders.forEach(o=>{ if(o.bean && BEANS.includes(o.bean)) bc[o.bean]+=(o.qty||0); });
   renderBeansPie(bc);
-  const mc={};baseOrders.forEach(o=>{const c=clients.find(x=>x.id===o.clientId);const mgr=c?.manager||'미지정';mc[mgr]=(mc[mgr]||0)+(o.qty||0);});
+  const mc={};baseOrders.forEach(o=>{const mgr=mgrName(mgrOfOrder(o));mc[mgr]=(mc[mgr]||0)+(o.qty||0);});
   const ms=Object.entries(mc).sort((a,b)=>b[1]-a[1]);const mmax=ms[0]?.[1]||1;
   document.getElementById('home-managers').innerHTML=ms.slice(0,6).map(([mgr,kg],i)=>`<div class="bar-row"><div class="bar-lbl">${mgr}</div><div class="bar-bg"><div class="bar-fill" style="width:${Math.round(kg/mmax*100)}%;background:${BC[(i+2)%BC.length]}"><span>${kg}</span></div></div><div class="bar-num">${kg}kg</div></div>`).join('')||'<div class="no-data">없음</div>';
   renderOverdueWeekBtns();
@@ -3841,8 +3841,8 @@ function openWeekOrders(wkKey, range, startISO, endISO, wNum) {
 // ═══════════════════════════════════════════════════════
 //  v30 CORE — 날짜(KST) · 인덱스 · IndexedDB · 동기화 · 예측 엔진
 // ═══════════════════════════════════════════════════════
-const APP_VERSION = '31.0.0';
-const APP_BUILD   = '2026-11-18';
+const APP_VERSION = '31.1.0';
+const APP_BUILD   = '2026-11-25';
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx1Tqel3145jjoGOZzGRXGiCQAoV_Rx3QniZjXVoGGXms_rnWkCOp1ynDEGUCoHxC2zBA/exec';
 const LEGACY_API_URLS = ['https://script.google.com/macros/s/AKfycby2MgEd72vRd8OnpFgqKNLL_hUyWCIVEX-L_rCwQ9ETsShl__t6ZgwLwmJMK8PHl6Hicw/exec',
   'https://script.google.com/macros/s/AKfycbya6V673E3lHwLdnABAMWIGxift-rG7vGlXc-j3aMJYs80Oc9pcJ4x7psuq8t_BI0nhsQ/exec'];
@@ -3907,7 +3907,23 @@ function lastOrder(cid){
   return r[r.length-1] || null;
 }
 const NO_MGR = '__none__';
-function mgrOfOrder(o){ return String(getClient(o.clientId)?.manager || '').trim() || NO_MGR; }
+// 매출 집계 담당자: 판매 당시 담당자(매출실적_row) 우선, 없으면 거래처 탭 현재 담당자
+function salesMgrSource(){ return String(EXTRA.settings?.SALES_MGR_SOURCE || 'sales') === 'client' ? 'client' : 'sales'; }
+function mgrOfOrder(o){
+  if (o.mgr !== undefined && salesMgrSource() === 'sales') return o.mgr || NO_MGR;
+  return String(getClient(o.clientId)?.manager || '').trim() || NO_MGR;
+}
+// 한 거래처의 기간 실적 중 현재 담당자 필터에 해당하는 몫만
+function sumActualMgr(cid, s, e, mg){
+  if (!mg) return sumActual(cid, s, e);
+  let kg=0, rev=0; const days = new Set();
+  for (const o of ordersOf(cid)) {
+    if (o.date < s) continue; if (o.date > e) break;
+    if (mgrOfOrder(o) !== mg) continue;
+    kg += o.qty||0; rev += o.amount||(o.qty*o.price)||0; if ((o.qty||0) > 0) days.add(o.date);
+  }
+  return { kg, rev, cnt:days.size };
+}
 function mgrName(m){ return !m ? '전체 담당자' : m === NO_MGR ? '담당자 미지정' : m; }
 function filterOrdersByManager(list){
   let result = list;
@@ -3950,8 +3966,10 @@ function normalizeOrder(o){
   const amount = parseNum(o.amount) || parseNum(o.revenue) || Math.round(ea*price);
   let cid = o.clientId;
   if (cid !== '' && cid != null && !isNaN(Number(cid))) cid = Number(cid);
-  return { id:o.id, clientId:cid, clientName:o.clientName||'', date:normalizeDate(o.date), qty, ea, unit, product, price, amount, calc:Math.round(ea*price),
+  const r = { id:o.id, clientId:cid, clientName:o.clientName||'', date:normalizeDate(o.date), qty, ea, unit, product, price, amount, calc:Math.round(ea*price),
            bean, memo:o.memo||'', updatedAt:o.updatedAt||'' };
+  if (o.mgr !== undefined && o.mgr !== null) r.mgr = String(o.mgr).trim();   // 판매 당시 담당자 (거래처 탭과 다를 때만 옴)
+  return r;
 }
 function normalizeClientV3(c){
   const n = normalizeClientRecord(c);
@@ -4069,6 +4087,12 @@ async function syncNow(force){
         const n = normalizeClientV3(c);
         return mergeClientDetails(n, prevById.get(String(n.id)) || null);
       }).filter(c => c && c.name && String(c.name).trim());
+      const seenId = new Map(); EXTRA.dupClients = [];
+      clients = clients.filter(c => {
+        const k = String(c.id);
+        if (seenId.has(k)) { EXTRA.dupClients.push({ id:c.id, keep:seenId.get(k), drop:c.name }); return false; }
+        seenId.set(k, c.name); return true;
+      });
       nextCid = maxId(clients)+1;
     }
     if (data.orders?.length) {
@@ -4309,7 +4333,7 @@ function renderPeriodForecast(){
   const cal = getCalibration();
   const rows = [];
   for (const c of fcTargets()) {
-    const act = S <= today ? sumActual(c.id, S, E < today ? E : today) : { kg:0, rev:0, cnt:0 };
+    const act = S <= today ? sumActualMgr(c.id, S, E < today ? E : today, analyticsClient ? '' : managerFilter) : { kg:0, rev:0, cnt:0 };
     const ex = E >= tmr ? expectClient(c.id, S, E, tmr) : { kg:0, rev:0, cnt:0, dates:[], f:forecastClient(c.id, tmr) };
     const f = ex.f;
     const expKg = ex.kg * cal.factor, expRev = ex.rev * cal.factor;
@@ -4511,9 +4535,9 @@ function renderTargets(){
   const cal = getCalibration();
   const rows = T.map(t => {
     let aKg=0, aRev=0, eKg=0, eRev=0;
-    for (const c of clients) {
+    for (const o of orders) { if (o.date >= mStart && o.date <= today && mgrOfOrder(o) === t.manager) { aKg += o.qty||0; aRev += o.amount||0; } }   // 실적: 판매 당시 담당자
+    for (const c of clients) {                                                                                                                    // 남은 기간 예측: 현재 담당자
       if ((c.manager||'') !== t.manager) continue;
-      const a = sumActual(c.id, mStart, today); aKg += a.kg; aRev += a.rev;
       if (c.status === 'active' && tmr <= mEnd) { const e = expectClient(c.id, mStart, mEnd, tmr); eKg += e.kg*cal.factor; eRev += e.rev*cal.factor; }
     }
     const useRev = t.rev > 0, goal = useRev ? t.rev : t.kg, act = useRev ? aRev : aKg, proj = act + (useRev ? eRev : eKg);
@@ -4553,6 +4577,7 @@ async function renderHealth(){
   el.innerHTML = `
     <div class="hl-row"><span>거래처 / 발주</span><b>${clients.length.toLocaleString()}곳 / ${orders.length.toLocaleString()}건</b></div>
     <div class="hl-row"><span>기기 저장소</span><b>IndexedDB ${usage}</b></div>
+    <div class="hl-row"><span>거래처 탭 id 중복</span><b style="color:${(EXTRA.dupClients||[]).length?'var(--red)':'var(--grn-dk)'}">${(EXTRA.dupClients||[]).length ? (EXTRA.dupClients||[]).map(d => `${d.id}: '${d.drop}' 제외 ('${d.keep}' 사용)`).join(' · ') : '없음'}</b></div>
     <div class="hl-row"><span>발주 id 중복</span><b style="color:${dup?'var(--red)':'var(--grn-dk)'}">${dup ? dup.toLocaleString()+'건 — Apps Script setupV3() 실행 필요' : '없음'}</b></div>
     <div class="hl-row"><span>예측 적중률 (최근 ${cal.months.length}개월)</span><b>${cal.wape!=null ? Math.max(0,Math.round((1-cal.wape)*100))+'% · 합계 오차 ±'+Math.round(cal.aggErr*100)+'%' : '데이터 부족'}</b></div>
     <div class="hl-row"><span>계절 보정</span><b>${seasonalTable() ? '적용 중' : '13개월 데이터 이후 자동 적용'}</b></div>
@@ -4603,6 +4628,8 @@ function revenueCheckHTML(){
     <div class="hl-row"><span>홈 '월별 매출' (전체 발주)</span><b>${W(all)}</b></div>
     <div class="hl-row"><span>└ 종료 거래처 발주</span><b>${W(inact)}</b></div>
     <div class="hl-row"><span>└ 거래처 탭에 없는 거래처</span><b>${W(unreg)}</b></div>
+    ${(() => { let n=0, k=0; const ids=new Set(); for (const o of orders) { if (o.mgr === undefined || o.date?.slice(0,7) !== ym) continue; n++; k += o.qty||0; ids.add(String(o.clientId)); }
+      return `<div class="hl-row"><span>└ 판매 당시 담당자 ≠ 거래처 탭 담당자</span><b>${ids.size}곳 · ${n}건 · ${r1(k)}kg</b></div>`; })()}
     <div class="hl-row"><span>└ 담당자 미지정</span><b>${W(nomgr)}</b></div>
     <div class="hl-row"><span>이전 버전 방식 (수량×단가)</span><b>${W(calcAll)}</b></div>
     <div class="hl-row"><span>매출실적 금액 ≠ 수량×단가 (전체 기간)</span><b>${diffRows.toLocaleString()}행 · ${diffSum>=0?'+':''}${W(diffSum)}</b></div>`;
@@ -5551,7 +5578,8 @@ function renderV31Settings(){
     ['기대 손실 기간', `${S('LOSS_MONTHS')}개월`, ''],
     ['신규 거래처 기간', `첫 발주 후 ${S('NEW_DAYS')}일`, ''],
     ['위험 단계 팀 공유', settingStr('RISK_SHARE','Y') === 'Y' ? '표시' : '표시 안 함', ''],
-    ['이탈 판정 제외', settingStr('CHURN_EXCLUDE','') || '없음', '']
+    ['이탈 판정 제외', settingStr('CHURN_EXCLUDE','') || '없음', ''],
+    ['매출 집계 담당자', salesMgrSource() === 'sales' ? '판매 당시 담당자 (매출실적_row)' : '거래처 탭 현재 담당자', '']
   ];
   const hf = holidayPreFactor();
   el.innerHTML = rows.map(r => `<div class="hl-row"><span>${r[0]}</span><b>${r[1]}${r[2]?` <small style="color:var(--amb)">${r[2]}</small>`:''}</b></div>`).join('') + `
