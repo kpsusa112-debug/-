@@ -3547,7 +3547,7 @@ function openWeekOrders(wkKey, range, startISO, endISO, wNum) {
 // ═══════════════════════════════════════════════════════
 //  v30 CORE — 날짜(KST) · 인덱스 · IndexedDB · 동기화 · 예측 엔진
 // ═══════════════════════════════════════════════════════
-const APP_VERSION = '33.0.0';
+const APP_VERSION = '33.0.1';
 const APP_BUILD   = '2026-12-30';
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx1Tqel3145jjoGOZzGRXGiCQAoV_Rx3QniZjXVoGGXms_rnWkCOp1ynDEGUCoHxC2zBA/exec';
 const LEGACY_API_URLS = ['https://script.google.com/macros/s/AKfycby2MgEd72vRd8OnpFgqKNLL_hUyWCIVEX-L_rCwQ9ETsShl__t6ZgwLwmJMK8PHl6Hicw/exec',
@@ -3811,7 +3811,7 @@ async function syncNow(force){
       nextOid = maxId(orders)+1;
     }
     syncBeansFromData();
-    if (Array.isArray(data.notices) && data.notices.length) {
+    if (Array.isArray(data.notices)) {   // 시트에서 공지를 모두 지우면 앱에서도 사라짐
       notices = data.notices.map(n => ({ ...n, date: normalizeDate(n.date) || n.date, updatedAt: n.updatedAt ? normalizeDate(n.updatedAt) : n.updatedAt }));
       localStorage.setItem('crm_notices', JSON.stringify(notices));
       renderNotices(); renderNoticeMgmt();
