@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#1D9E75">
 <meta name="description" content="커피 거래처 CRM — 발주 이력·담당자 관리">
-<title>☕ 거래처 CRM v32</title>
+<title>☕ 거래처 CRM v33</title>
 
 <!-- PWA Manifest (인라인 blob) -->
 <script>
@@ -280,7 +280,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .tel-btn{flex-shrink:0;font-size:12px;font-weight:700;color:var(--grn-dk);border:1px solid var(--grn);border-radius:100px;padding:4px 10px;text-decoration:none;background:var(--surf);}
 .churn-num{display:inline-block;min-width:30px;text-align:center;font-size:12px;font-weight:800;color:var(--red);background:var(--red-bg);border-radius:100px;padding:2px 7px;}
 .churn-badge{font-size:10px;font-weight:700;color:var(--red);background:var(--red-bg);border-radius:100px;padding:1px 6px;vertical-align:1px;}
-.g-badge{display:inline-block;font-size:10px;font-weight:800;border-radius:4px;padding:0 5px;line-height:16px;vertical-align:1px;border:1px solid var(--bdr2);color:var(--muted);}
 .g-A{color:var(--grn-dk);border-color:var(--grn);}
 .g-B{color:var(--amb);border-color:var(--amb);}
 .hint-line{font-size:12px;color:var(--muted);padding:2px 4px 10px;}
@@ -310,8 +309,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .pf-row{display:flex;align-items:center;gap:8px;padding:8px 2px;border-bottom:1px solid var(--bdr);cursor:pointer;}
 .pf-name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pf-sub{font-size:10.5px;color:var(--muted);margin-top:1px;}
-.pf-grade{display:flex;gap:5px;margin-bottom:8px;}
-.pf-grade .chip{padding:4px 11px;font-size:11px;}
 /* 미니 지표 */
 .mini{background:var(--surf2);padding:10px;border-radius:8px;text-align:center;}
 .mini-l{font-size:10px;color:var(--muted);}
@@ -427,6 +424,44 @@ a.btn.green{color:#fff;}
 .rule-f{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;}
 .rule-in{display:flex;align-items:center;gap:4px;flex-shrink:0;color:var(--muted);}
 .rule-in input{width:76px;padding:7px 8px;font-size:15px;text-align:right;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);}
+.basis{padding:13px 15px 12px;margin-bottom:12px;}
+.basis.late{border-color:var(--amb);}
+.basis-main{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.basis-l{font-size:11.5px;font-weight:600;color:var(--muted);}
+.basis-v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3;}
+.basis-v small{font-size:13px;font-weight:600;color:var(--muted);}
+.basis-s{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+.basis.late .basis-s{color:var(--amb);}
+.basis-err{font-size:12px;color:var(--red);margin-top:6px;line-height:1.5;}
+.basis-link{display:block;width:100%;text-align:left;margin-top:9px;padding:9px 0 0;border:none;border-top:1px solid var(--bdr);background:none;color:var(--txt);font-size:13px;cursor:pointer;font-family:inherit;}
+.basis-link b{color:var(--red);}
+#ul-badge{position:absolute;top:4px;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;line-height:16px;text-align:center;}
+.ul-note{font-size:12px;color:var(--muted);line-height:1.55;margin:0 2px 10px;}
+.ul-item{border-top:1px solid var(--bdr);}.ul-item:first-child{border-top:none;}
+.ul-head{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;padding:11px 14px;border:none;background:none;text-align:left;color:var(--txt);cursor:pointer;font-family:inherit;}
+.ul-item.open .ul-head{background:var(--surf2);}
+.ul-name{font-size:14px;font-weight:700;overflow-wrap:anywhere;}
+.ul-amt{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+.ul-sub{grid-column:1/-1;font-size:11.5px;color:var(--muted);line-height:1.45;}
+.ul-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 14px 14px;}
+.ul-f{display:flex;flex-direction:column;gap:3px;min-width:0;}.ul-f span{font-size:11.5px;font-weight:600;color:var(--muted);}
+.ul-f input{width:100%;min-width:0;padding:10px;font-size:16px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);}
+.ul-f input:disabled{background:var(--surf2);color:var(--muted);}
+.ul-f.wide,.ul-hint,.ul-msg,.ul-form .btn{grid-column:1/-1;}
+.ul-form .btn{justify-content:center;padding:11px;}.btn:disabled{opacity:.45;cursor:not-allowed;}
+.ul-hint{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere;}
+.ul-msg{font-size:12px;color:var(--amb);}.ul-msg.ok{color:var(--grn-dk);}.ul-msg:empty{display:none;}
+.ul-push{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;padding-top:12px;}.ul-push .btn{flex-shrink:0;}
+.mh-row{padding:8px 0;border-top:1px solid var(--bdr);font-size:13px;}
+.mh-top{display:flex;align-items:center;gap:8px;}.mh-top span{flex:1;color:var(--muted);font-variant-numeric:tabular-nums;}
+.mh-row.now .mh-top b{color:var(--grn-dk);}
+.mh-sub{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.45;}
+.mh-add{margin-top:8px;border-top:1px solid var(--bdr);padding-top:8px;}.mh-add summary{font-size:13px;font-weight:700;cursor:pointer;padding:4px 0;}
+.mh-form{margin-top:8px;}.mh-form label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);min-width:0;}.mh-form label.wide{grid-column:1/-1;}
+.mh-card{padding:11px 0;border-top:1px solid var(--bdr);cursor:pointer;}
+.mh-code{font-size:11.5px;font-weight:500;color:var(--muted);}
+.mh-line{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px;margin-top:3px;}.mh-line b{min-width:44px;}.mh-line span{color:var(--muted);font-variant-numeric:tabular-nums;}.mh-line em{font-style:normal;}
+.hdr{padding:0 10px;}.hdr h1{white-space:nowrap;}.hdr #sync-label{display:none;}.hdr-r{flex-wrap:nowrap!important;gap:4px!important;min-width:0;}.hdr-r .mf-btn,.hdr-r .btn{white-space:nowrap;padding-left:7px;padding-right:7px;font-size:11.5px;flex-shrink:0;}.hdr-r .mf-btn{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;}
 </style>
 </head>
 <body>
@@ -467,6 +502,7 @@ a.btn.green{color:#fff;}
 <div class="page active" id="page-home">
   <!-- 공지사항 -->
   <div id="home-notices" style="margin-bottom:4px;"></div>
+  <div id="home-basis"></div>
   <div id="home-kpi"></div>
   <div id="home-pattern"></div>
   <div id="home-today"></div>
@@ -535,7 +571,6 @@ a.btn.green{color:#fff;}
     <select id="c-status" onchange="renderClients()" style="flex:1;min-width:80px;padding:9px 10px;font-size:13px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
       <option value="">전체</option><option value="active">거래중</option><option value="inactive">종료</option>
     </select>
-    <select id="c-grade" onchange="renderClients()" style="flex:1;min-width:70px;padding:9px 10px;font-size:13px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);"><option value="">전체 등급</option><option value="A">A등급</option><option value="B">B등급</option><option value="C">C등급</option></select>
     <select id="c-bean" onchange="renderClients()" style="flex:1;min-width:80px;padding:9px 10px;font-size:13px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
       <option value="">전체 원두</option>
     </select>
@@ -548,6 +583,7 @@ a.btn.green{color:#fff;}
     <span class="chip" id="sort-sc-revenue" onclick="setSort('revenue')">매출 <span id="sort-si-revenue">↕</span></span>
     <span class="chip" id="sort-sc-name" onclick="setSort('name')">이름 <span id="sort-si-name">↕</span></span>
   </div>
+  <button class="btn sm" style="margin-bottom:10px;" onclick="openMgrHist()">담당자 변경 이력</button>
   <div class="card" id="client-list"></div>
   <div class="empty" id="client-empty" style="display:none">거래처가 없습니다</div>
 </div>
@@ -665,7 +701,6 @@ a.btn.green{color:#fff;}
       <button class="btn xs excel" onclick="exportPeriodForecast()">⬇️ 엑셀</button>
     </span>
   </div>
-  <div class="pf-grade"><span class="chip" data-pfg="" onclick="setPfGrade('')">전체 등급</span><span class="chip" data-pfg="A" onclick="setPfGrade('A')">A</span><span class="chip" data-pfg="B" onclick="setPfGrade('B')">B</span><span class="chip" data-pfg="C" onclick="setPfGrade('C')">C</span></div>
   <div class="card"><div class="card-bd" id="a-period-forecast"></div></div>
 
   <div class="sec-title" id="a-month-title">월별 발주 현황</div>
@@ -713,54 +748,10 @@ a.btn.green{color:#fff;}
   <div class="card"><div class="card-bd" id="ai-insights"><div class="no-data">[분석 시작] 버튼을 누르세요</div><div style="margin-top:8px;text-align:center;"><button class="btn sm green" onclick="runAIInsights()">🪄 분석 시작</button></div></div></div>
 </div>
 
-<!-- ═══ INVENTORY ═══ -->
-<div class="page" id="page-inventory">
-  <div class="sec-title">📥 재고 입고 등록</div>
-  <div class="card"><div class="card-bd">
-    <div class="fr">
-      <div class="fg"><label style="font-size:11px;color:var(--muted);">원두 *</label>
-        <select id="inv-bean" style="width:100%;padding:9px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);"></select>
-      </div>
-      <div class="fg"><label style="font-size:11px;color:var(--muted);">입고일 *</label>
-        <input type="date" id="inv-in-date" style="width:100%;padding:9px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-      </div>
-    </div>
-    <div class="fr" style="margin-top:8px;">
-      <div class="fg"><label style="font-size:11px;color:var(--muted);">제조일</label>
-        <input type="date" id="inv-mfg-date" style="width:100%;padding:9px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-      </div>
-      <div class="fg"><label style="font-size:11px;color:var(--muted);">입고수량 (kg) *</label>
-        <input type="number" id="inv-qty" min="0" step="0.5" placeholder="50" style="width:100%;padding:9px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-      </div>
-    </div>
-    <button class="btn green" style="width:100%;margin-top:10px;" onclick="addInventory()">+ 입고 추가</button>
-  </div></div>
-
-  <div class="sec-title" style="display:flex;align-items:center;justify-content:space-between;">
-    <span>📊 원두별 재고 현황</span>
-    <select id="inv-filter" onchange="renderInventory()" style="padding:5px 9px;font-size:12px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-      <option value="">전체 원두</option>
-    </select>
-  </div>
-  <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap;">
-    <label style="font-size:12px;font-weight:700;color:var(--muted);">📅 재고 기준일</label>
-    <input type="date" id="inv-base-date" onchange="renderInventory()"
-      style="padding:5px 8px;font-size:12px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-    <button class="btn xs" onclick="document.getElementById('inv-base-date').value=new Date().toYMD();renderInventory();">오늘</button>
-    <span id="inv-base-info" style="font-size:11px;color:var(--hint);"></span>
-  </div>
-  <div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap;">
-    <label style="font-size:12px;font-weight:700;color:var(--muted);">🔻 차감 시작일 (발주·출고 기준일)</label>
-    <input type="date" id="inv-start-date" onchange="setInvStartDate(this.value)"
-      style="padding:5px 8px;font-size:12px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);">
-    <button class="btn xs" onclick="setInvStartDate(firstInboundDate())">첫 입고일</button>
-    <button class="btn xs" onclick="setInvStartDate('')">전체 기간</button>
-    <span id="inv-start-info" style="font-size:11px;color:var(--hint);"></span>
-  </div>
-  <div class="card" id="inv-summary"></div>
-
-  <div class="sec-title">📋 입고 이력</div>
-  <div class="card" id="inv-history"></div>
+<!-- ═══ 미연결 매출 ═══ -->
+<div class="page" id="page-unlinked">
+  <div class="sec-title">미연결 관리</div>
+  <div id="unlinked-body"></div>
 </div>
 
 <!-- ═══ SETTINGS ═══ -->
@@ -806,13 +797,10 @@ a.btn.green{color:#fff;}
     <input type="file" id="fi-c" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleUpload(event,'client')">
     <div class="up-zone" onclick="document.getElementById('fi-o').click()"><div style="font-size:28px;">📦</div><p><strong>발주 엑셀 업로드</strong></p></div>
     <input type="file" id="fi-o" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleUpload(event,'order')">
-    <div class="up-zone" onclick="document.getElementById('fi-i').click()"><div style="font-size:28px;">📥</div><p><strong>재고(입고) 엑셀 업로드</strong></p></div>
-    <input type="file" id="fi-i" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleUpload(event,'inventory')">
     <div id="up-log" style="margin-top:6px;"></div>
     <div style="display:flex;gap:7px;margin-top:10px;flex-wrap:wrap;">
       <button class="btn sm excel" onclick="dlTemplate('client')">거래처 양식</button>
       <button class="btn sm excel" onclick="dlTemplate('order')">발주 양식</button>
-      <button class="btn sm excel" onclick="dlTemplate('inventory')">재고 양식</button>
       <button class="btn sm danger" onclick="resetAll()">⚠ 초기화</button>
     </div>
   </div>
@@ -846,7 +834,7 @@ a.btn.green{color:#fff;}
   <button class="ni active" onclick="switchPage('home',this)"><div class="ni-icon">🏠</div><span>홈</span></button>
   <button class="ni" onclick="switchPage('clients',this)"><div class="ni-icon">🏪</div><span>거래처</span></button>
   <button class="ni" onclick="switchPage('orders',this)"><div class="ni-icon">📦</div><span>발주</span></button>
-  <button class="ni" onclick="switchPage('inventory',this)"><div class="ni-icon">📥</div><span>재고</span></button>
+  <button class="ni" onclick="switchPage('unlinked',this)" style="position:relative;"><div class="ni-icon">🔗</div><span>미연결</span><b id="ul-badge" style="display:none"></b></button>
   <button class="ni" onclick="switchPage('analytics',this)"><div class="ni-icon">📊</div><span>분석</span></button>
   <button class="ni" onclick="switchPage('settings',this)"><div class="ni-icon">⚙️</div><span>설정</span></button>
 </div>
@@ -918,12 +906,15 @@ a.btn.green{color:#fff;}
   <div class="sh-body" id="sh-chart-body"></div>
 </div></div>
 
-<!-- SHEET: BEAN DETAIL — 원두별 입고이력 + FIFO 차감 -->
-<div class="overlay" id="sh-bean-detail">
+<!-- SHEET: 담당자 변경 이력 -->
+<div class="overlay" id="sh-mgr-hist">
 <div class="sheet">
   <div class="sh-handle"></div>
-  <div class="sh-title" id="sh-bd-title">☕ 원두 상세</div>
-  <div class="sh-body" id="sh-bd-body"></div>
+  <div class="sh-title">담당자 변경 이력</div>
+  <div class="sh-body">
+    <input type="text" id="mh-q" placeholder="거래처, 담당자, 사유 검색" oninput="renderMgrHist()" autocomplete="off" style="width:100%;padding:10px 12px;font-size:16px;border:1px solid var(--bdr2);border-radius:var(--r);background:var(--surf);color:var(--txt);margin-bottom:10px;">
+    <div id="mh-list"></div>
+  </div>
 </div></div>
 
 <!-- SHEET: ORDER -->
@@ -980,10 +971,9 @@ Date.prototype.toYMD = function(){ return this.getFullYear()+'-'+String(this.get
 // ═══════════════════════════════════════════════════════
 const DEFAULT_BEANS = ['베이지','옐로우','카멜','골드','브라운','퍼플','디카페인','포시즌','하우스'];
 let BEANS = [...DEFAULT_BEANS];
-// 시트(재고/발주/거래처)에 새 원두가 추가되면 자동으로 BEANS에 합류
+// 시트(발주/거래처)에 새 원두가 추가되면 자동으로 BEANS에 합류
 function syncBeansFromData(){
   const set = new Set(DEFAULT_BEANS);
-  (typeof inventory!=='undefined'?inventory:[]).forEach(i=>{ if(i.bean) set.add(String(i.bean).trim()); });
   (typeof orders!=='undefined'?orders:[]).forEach(o=>{ if(o.bean) set.add(String(o.bean).trim()); });
   (typeof clients!=='undefined'?clients:[]).forEach(c=>(c.beans||[]).forEach(b=>{ if(b) set.add(String(b).trim()); }));
   // 기본 9종을 앞에, 나머지는 가나다순으로 뒤에
@@ -1525,7 +1515,6 @@ function renderClients() {
   if(q) f = f.filter(c => fuzzyMatch(c.name,q) || fuzzyMatch(c.manager||'',q) || fuzzyMatch(c.phone||'',q) || fuzzyMatch(c.address||'',q) || fuzzyMatch(c.memo||'',q) || fuzzyMatch(c.openDate||'',q) || fuzzyMatch((CL[c.cycle]||c.cycle)||'',q));
   if(!q) f = filterByManager(f);
   if(st) f = f.filter(c=>c.status===st);
-  const gr = document.getElementById('c-grade')?.value||''; if(gr) f = f.filter(c=>(c.grade||'')===gr);
   if(bn) {
     // 해당 원두로 발주이력이 있는 거래처만
     const cidsWithBean = new Set(orders.filter(o=>o.bean===bn).map(o=>o.clientId));
@@ -1545,7 +1534,7 @@ function renderClients() {
       <div onclick="openClientChart(${c.id})" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;">
         <div class="li-av" style="${od?'background:var(--red-bg);color:var(--red);':''}">${i<3&&!q?rk[i]:c.name[0]}</div>
         <div class="li-main">
-          <div class="li-name">${dispName}${c.grade?` <span class="g-badge g-${c.grade}">${c.grade}</span>`:''} ${od?'<span style="color:var(--red);font-size:10px">●</span>':''}</div>
+          <div class="li-name">${dispName} ${od?'<span style="color:var(--red);font-size:10px">●</span>':''}</div>
           <div class="li-sub">${dispMgr} · ${CL[c.cycle]||c.cycle} ${(c.beans||[]).length?'· '+(c.beans||[]).join(', '):''}</div>
           <div style="margin-top:3px;font-size:11px;color:var(--hint)">${l?l.date+' ('+daysAgo(l.date)+'일 전)':'발주 기록 없음'}</div>
         </div>
@@ -2854,7 +2843,6 @@ function readXL(file,type){
       const wb=XLSX.read(ev.target.result,{type:'array'});
       const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
       if(type==='client')importClients(rows);
-      else if(type==='inventory')importInventory(rows);
       else importOrders(rows);
     }catch(e){logUp('❌ '+e.message,'err');}
   };
@@ -2906,10 +2894,6 @@ function dlTemplate(type){
     ws=XLSX.utils.json_to_sheet([{거래처명:'예시카페',거래처코드:'12345',개설일:'2024-01-01',담당자:'홍길동',연락처:'010-0000-0000','사용 원두':'베이지, 골드','발주 주기':'주 1회',상태:'거래중',주소:'',메모:''}]);
     name='거래처_양식.xlsx';
     XLSX.utils.book_append_sheet(wb,ws,'거래처');
-  } else if (type==='inventory') {
-    ws=XLSX.utils.json_to_sheet([{원두:'베이지',입고일:'2025-04-01',제조일:'2025-03-28','입고수량(kg)':50}]);
-    name='재고_양식.xlsx';
-    XLSX.utils.book_append_sheet(wb,ws,'재고');
   } else {
     ws=XLSX.utils.json_to_sheet([{거래처코드:'12345',거래처명:'예시카페',판매일:'2025-04-01','발주 원두':'베이지',수량:20,판매액:400000,메모:''}]);
     name='발주_양식.xlsx';
@@ -2918,25 +2902,6 @@ function dlTemplate(type){
   XLSX.writeFile(wb,name);
 }
 
-function importInventory(rows){
-  let add=0, skip=0, dup=0;
-  rows.forEach(r=>{
-    const bean   = (r['원두']||r['bean']||'').toString().trim();
-    const inDate = normalizeDate(r['입고일']||r['inDate']||r['in_date']||'');
-    const mfgDate= normalizeDate(r['제조일']||r['mfgDate']||r['mfg_date']||'');
-    const qty    = parseFloat(String(r['입고수량(kg)']||r['입고수량']||r['수량']||r['qty']||0).replace(/,/g,''))||0;
-    if(!bean||!inDate||!qty){skip++;return;}
-    // 같은 원두·입고일·수량은 중복 업로드로 간주 (재고 이중 누적 방지)
-    if(inventory.some(i=>i.bean===bean && i.inDate===inDate && Number(i.qty)===qty)){dup++;return;}
-    const item={id:nextInvId++, bean, inDate, mfgDate, qty};
-    inventory.push(item);
-    // 시트에도 반영해야 다음 동기화에서 사라지지 않음
-    if(API_URL) apiPost({action:'saveInventory',data:item, before:null, after:item, op:'create', target:'inventory'});
-    add++;
-  });
-  saveInv(); saveLocal(); refreshAll();
-  logUp(`✅ 재고 — 추가 ${add}, 중복 ${dup}, 스킵 ${skip}`,'ok');
-}
 
 
 // ═══════════════════════════════════════════════════════
@@ -2985,7 +2950,7 @@ function switchPage(name,btn){
   if(name==='clients')renderClients();
   if(name==='orders')renderOrders();
   if(name==='analytics')renderAnalytics();
-  if(name==='inventory')renderInventory();
+  if(name==='unlinked')renderUnlinked();
 }
 function closeSheet(id){
   document.getElementById(id).classList.remove('open');
@@ -3012,336 +2977,11 @@ function refreshAll(){
   if(document.getElementById('page-clients').classList.contains('active'))renderClients();
   if(document.getElementById('page-orders').classList.contains('active'))renderOrders();
   if(document.getElementById('page-analytics').classList.contains('active'))renderAnalytics();
-  if(document.getElementById('page-inventory').classList.contains('active'))renderInventory();
+  if(document.getElementById('page-unlinked').classList.contains('active'))renderUnlinked();
+  paintUnlinkedBadge();
 }
 
-// ═══════════════════════════════════════════════════════
-//  INVENTORY
-// ═══════════════════════════════════════════════════════
-let inventory = JSON.parse(localStorage.getItem('crm_inv')||'[]');
-let nextInvId = Math.max(0,...inventory.map(i=>i.id||0))+1;
-function saveInv(){ localStorage.setItem('crm_inv', JSON.stringify(inventory)); }
-
-function fillInvSelects(){
-  const opt = '<option value="">선택</option>'+BEANS.map(b=>`<option value="${b}">${b}</option>`).join('');
-  const s1=document.getElementById('inv-bean'); if(s1) s1.innerHTML=opt;
-  const s2=document.getElementById('inv-filter');
-  if(s2){const cur=s2.value; s2.innerHTML='<option value="">전체 원두</option>'+BEANS.map(b=>`<option value="${b}"${b===cur?' selected':''}>${b}</option>`).join('');}
-}
-
-function addInventory(){
-  const bean=document.getElementById('inv-bean').value;
-  const inDate=document.getElementById('inv-in-date').value;
-  const mfgDate=document.getElementById('inv-mfg-date').value;
-  const qty=parseFloat(document.getElementById('inv-qty').value)||0;
-  if(!bean){alert('원두를 선택하세요.');return;}
-  if(!inDate){alert('입고일을 입력하세요.');return;}
-  if(!qty){alert('입고수량을 입력하세요.');return;}
-  const item={id:nextInvId++,bean,inDate,mfgDate,qty};
-  inventory.push(item);
-  saveInv();
-  if(API_URL) apiPost({action:'saveInventory',data:item, before:null, after:item, op:'create', target:'inventory'});
-  document.getElementById('inv-qty').value='';
-  document.getElementById('inv-mfg-date').value='';
-  showToast('입고 등록됨');
-  renderInventory();
-}
-
-function deleteInventory(id){
-  if(!confirm('이 입고 기록을 삭제할까요?'))return;
-  const before = inventory.find(i=>i.id===id)||null;
-  inventory=inventory.filter(i=>i.id!==id);
-  saveInv();
-  if(API_URL) apiPost({action:'deleteInventory',data:{id}, before, after:null, op:'delete', target:'inventory'});
-  renderInventory();
-}
-
-// ───────────────────────────────────────────────────────
-// FIFO(선입선출) 차감 계산
-// 각 입고건을 입고일 빠른 순으로 정렬 → 발주수량을 가장 빠른 입고건부터 차례로 차감
-// 반환: { batches:[{...item, used, remain, exhausted, exhaustOrders[]}], relOrders, totalIn, totalUsed, totalShort, totalRemain }
-// ───────────────────────────────────────────────────────
-// 차감 시작일(발주·출고 기준일) 설정 — 이 날짜 이전의 발주는 재고 차감에서 제외
-function getInvStartDate(){ return localStorage.getItem('crm_inv_start')||''; }
-function firstInboundDate(){
-  const ds = inventory.map(i=>i.inDate).filter(Boolean).sort();
-  return ds.length ? ds[0] : '';
-}
-function setInvStartDate(v){
-  if(v) localStorage.setItem('crm_inv_start', v); else localStorage.removeItem('crm_inv_start');
-  const el=document.getElementById('inv-start-date'); if(el) el.value = v||'';
-  renderInventory();
-}
-
-function calcInventoryFIFO(bean, baseDate, startDate){
-  // 기준일 (기준일보다 미래의 입고/발주는 제외)
-  const _today = baseDate || new Date().toYMD();
-  const _start = (startDate===undefined ? getInvStartDate() : startDate) || '';
-  const batches = inventory.filter(i=>i.bean===bean && (i.inDate||'1900-01-01') <= _today)
-    .sort((a,b)=>{
-      const c = (a.inDate||'').localeCompare(b.inDate||'');
-      return c!==0 ? c : ((a.id||0) - (b.id||0));
-    })
-    .map(i=>({...i, qty:Number(i.qty)||0, used:0, remain:Number(i.qty)||0, exhausted:false, exhaustOrders:[]}));
-
-  // 차감 시작일 ~ 기준일 사이의 발주를 차감 대상으로 사용한다.
-  const relOrders = orders
-    .filter(o=>o.bean===bean && (o.date||'') <= _today && (!_start || (o.date||'') >= _start))
-    .sort((a,b)=>{
-      const c = (a.date||'').localeCompare(b.date||'');
-      return c!==0 ? c : ((a.id||0) - (b.id||0));
-    });
-
-  if (!batches.length && !relOrders.length) return null;
-
-  let totalShort = 0;   // 재고보다 많이 출고된 부족분(음수 재고)
-  const earliest = batches.length ? (batches[0].inDate || '1900-01-01') : null;
-
-  relOrders.forEach(ord=>{
-    let need = Number(ord.qty)||0;
-    if (need <= 0) return;
-    // 1차: 발주일 시점에 이미 입고된 batch에서 선입선출 차감
-    for (let i=0; i<batches.length && need>0; i++){
-      const b = batches[i];
-      if ((ord.date||'') < (b.inDate||'1900-01-01')) continue;
-      if (b.remain <= 0) continue;
-      const take = Math.min(b.remain, need);
-      b.used += take; b.remain -= take;
-      b.exhaustOrders.push({orderId:ord.id, date:ord.date, clientId:ord.clientId, clientName:ord.clientName, qty:take});
-      need -= take;
-      if (b.remain <= 0.0001) b.exhausted = true;
-    }
-    // 2차: 입고일이 발주일보다 늦은 batch에도 차감(입고 등록 누락/지연 대비).
-    //      이 단계가 없으면 출고분이 사라져 재고가 계속 과대 집계됨.
-    for (let i=0; i<batches.length && need>0; i++){
-      const b = batches[i];
-      if (b.remain <= 0) continue;
-      const take = Math.min(b.remain, need);
-      b.used += take; b.remain -= take;
-      b.exhaustOrders.push({orderId:ord.id, date:ord.date, clientId:ord.clientId, clientName:ord.clientName, qty:take, late:true});
-      need -= take;
-      if (b.remain <= 0.0001) b.exhausted = true;
-    }
-    // 남은 need는 재고 부족분으로 누적 (무시하지 않음)
-    if (need > 0.0001) totalShort += need;
-  });
-
-  const totalIn     = batches.reduce((s,b)=>s+b.qty, 0);
-  const totalUsed   = batches.reduce((s,b)=>s+b.used, 0) + totalShort;
-  const totalRemain = totalIn - totalUsed; // 부족 시 음수
-  return {batches, relOrders, totalIn, totalUsed, totalShort, totalRemain, earliest};
-}
-
-
-
-function renderInventory(){
-  syncBeansFromData();
-  fillInvSelects();
-  if(!document.getElementById('inv-in-date').value)
-    document.getElementById('inv-in-date').value=new Date().toYMD();
-  const filter=document.getElementById('inv-filter').value;
-  // 재고 기준일 (입력 없으면 오늘)
-  const baseEl = document.getElementById('inv-base-date');
-  if (baseEl && !baseEl.value) baseEl.value = new Date().toYMD();
-  const baseDate = baseEl ? baseEl.value : new Date().toYMD();
-  const todayStr = new Date().toYMD();
-  const baseInfo = document.getElementById('inv-base-info');
-  if (baseInfo) baseInfo.textContent = baseDate===todayStr ? '(오늘 기준)' : `(${baseDate} 기준 — ${baseDate>todayStr?'미래':'과거'} 시점)`;
-  // 차감 시작일 (발주·출고 기준일)
-  const startEl = document.getElementById('inv-start-date');
-  const startDate = getInvStartDate();
-  if (startEl && startEl.value !== startDate) startEl.value = startDate;
-  const startInfo = document.getElementById('inv-start-info');
-  if (startInfo) startInfo.textContent = startDate ? `(${startDate} 이후 발주만 차감)` : '(전체 기간 발주 차감)';
-  // 재고 등록된 모든 원두 (BEANS 외 항목도 포함)
-  const allBeans = [...new Set(inventory.map(i=>i.bean).filter(Boolean))];
-  const orderedBeans = [...BEANS.filter(b=>allBeans.includes(b)), ...allBeans.filter(b=>!BEANS.includes(b))];
-  const targetBeans = filter ? [filter] : orderedBeans;
-  const sumEl=document.getElementById('inv-summary');
-  if(!targetBeans.length){
-    sumEl.innerHTML='<div class="no-data" style="padding:20px;">등록된 재고가 없습니다</div>';
-  } else {
-    // 3×3 그리드 - 한눈에 모든 원두 확인. 카드 클릭 시 상세 모달.
-    const tiles = targetBeans.map(b=>{
-      const s=calcBeanStock(b, baseDate);
-      if(!s) return '';
-      const alertColor = s.alertLevel==='danger' ? 'var(--red)' : (s.alertLevel==='warn' ? 'var(--amb)' : 'var(--grn-dk)');
-      const alertBg    = s.alertLevel==='danger' ? 'var(--red-bg,#FDECEC)' : (s.alertLevel==='warn' ? 'var(--amb-bg)' : 'var(--grn-bg)');
-      const lowColor   = s.remain<=0?'var(--red)':alertColor;
-      const pct        = (s.ratio*100).toFixed(0);
-      const barWidth   = Math.max(2, Math.min(100, s.ratio*100));
-      const beanEsc    = b.replace(/'/g,"\\'");
-      const shortName  = b.length > 7 ? b.slice(0,6)+'…' : b;
-      return `
-      <div onclick="openBeanDetail('${beanEsc}')" title="${b}"
-        style="background:var(--surf);border:1px solid var(--bdr);border-left:3px solid ${alertColor};border-radius:10px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:transform .12s, box-shadow .12s;"
-        onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 4px 12px rgba(0,0,0,.08)'"
-        onmouseout="this.style.transform='';this.style.boxShadow=''">
-        <div style="font-size:12px;font-weight:800;line-height:1.2;display:flex;align-items:center;gap:3px;">
-          <span>☕</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${shortName}</span>
-        </div>
-        <div style="font-size:18px;font-weight:800;color:${lowColor};line-height:1;">
-          ${s.remain.toFixed(1)}<span style="font-size:10px;font-weight:400;color:var(--muted);"> kg</span>
-        </div>
-        <div style="height:4px;background:var(--surf2);border-radius:100px;overflow:hidden;">
-          <div style="height:100%;width:${barWidth}%;background:${alertColor};"></div>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:auto;">
-          <span style="font-size:9px;font-weight:700;padding:2px 6px;border-radius:100px;background:${alertBg};color:${alertColor};white-space:nowrap;">${pct}%</span>
-          <span style="font-size:9px;color:var(--muted);">${s.daysLeft!==null?s.daysLeft+'일':'—'}</span>
-        </div>
-        ${s.need30>0?`<div style="font-size:9.5px;font-weight:700;color:var(--amb);">입고 권장 ${s.need30}kg</div>`:''}
-        ${s.freshAge!=null&&s.freshAge>=21?`<div style="font-size:9.5px;color:${s.freshAge>=35?'var(--red)':'var(--muted)'};">로스팅 ${s.freshAge}일 경과</div>`:''}
-      </div>`;
-    }).join('');
-    sumEl.innerHTML = `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;">${tiles}</div>`;
-  }
-  // 입고 이력 — 원두별 버튼 (선택 시 해당 원두 이력만 표시)
-  const histEl=document.getElementById('inv-history');
-  const histBeans = filter ? [filter] : orderedBeans;
-  if(!histBeans.length){
-    histEl.innerHTML = '<div class="no-data" style="padding:20px;">입고 이력 없음</div>';
-  } else {
-    if(!window._invHistBean || !histBeans.includes(window._invHistBean)) window._invHistBean = histBeans[0];
-    const cur = window._invHistBean;
-    const tabs = histBeans.map(b=>{
-      const cnt = inventory.filter(i=>i.bean===b).length;
-      const active = b===cur;
-      const bEsc = b.replace(/'/g,"\\'");
-      return `<button onclick="setInvHistBean('${bEsc}')" style="padding:6px 12px;font-size:12px;font-weight:700;border-radius:100px;border:1.5px solid ${active?'var(--grn-dk)':'var(--bdr2)'};background:${active?'var(--grn-dk)':'var(--surf2)'};color:${active?'#fff':'var(--muted)'};cursor:pointer;white-space:nowrap;">${b} <span style="opacity:.7;font-weight:500;">${cnt}</span></button>`;
-    }).join('');
-    const rows = [...inventory.filter(i=>i.bean===cur)].sort((a,b)=>b.inDate.localeCompare(a.inDate));
-    const rowsHTML = rows.length ? rows.map(i=>`
-      <div class="li">
-        <div class="li-av" style="background:var(--amb-bg);color:var(--amb);">📥</div>
-        <div class="li-main">
-          <div class="li-name">${i.bean} · ${i.qty}kg</div>
-          <div class="li-sub">입고 ${i.inDate}${i.mfgDate?` · 제조 ${i.mfgDate}`:''}</div>
-        </div>
-        <div class="li-r"><button class="btn xs danger" onclick="deleteInventory(${i.id})">삭제</button></div>
-      </div>`).join('') : '<div class="no-data" style="padding:20px;">선택한 원두의 입고 이력이 없습니다</div>';
-    histEl.innerHTML = `
-      <div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 10px 4px;">${tabs}</div>
-      <div style="padding:6px 4px 4px;">${rowsHTML}</div>`;
-  }
-}
-function setInvHistBean(b){ window._invHistBean = b; renderInventory(); }
-
-// ═══════════════════════════════════════════════════════
-//  BEAN DETAIL MODAL — 원두별 입고이력 + FIFO 차감 상세
-// ═══════════════════════════════════════════════════════
-function openBeanDetail(bean){
-  const fifo = calcInventoryFIFO(bean);
-  const stock = calcBeanStock(bean);
-  const titleEl = document.getElementById('sh-bd-title');
-  const bodyEl  = document.getElementById('sh-bd-body');
-  if(!fifo || !stock){
-    titleEl.textContent = `☕ ${bean}`;
-    bodyEl.innerHTML = '<div class="no-data" style="padding:30px;">등록된 입고 이력이 없습니다</div>';
-    document.getElementById('sh-bean-detail').classList.add('open');
-    return;
-  }
-  titleEl.textContent = `☕ ${bean} 상세`;
-  const {batches, relOrders, totalIn, totalUsed, totalRemain} = fifo;
-  const ratio = totalIn>0 ? totalRemain/totalIn : 0;
-  const pct = (ratio*100).toFixed(0);
-  // 알림 색상
-  const alertColor = stock.alertLevel==='danger' ? 'var(--red)' : (stock.alertLevel==='warn' ? 'var(--amb)' : 'var(--grn-dk)');
-  const alertBg    = stock.alertLevel==='danger' ? 'var(--red-bg,#FDECEC)' : (stock.alertLevel==='warn' ? 'var(--amb-bg)' : 'var(--grn-bg)');
-  const barWidth   = Math.max(2, Math.min(100, ratio*100));
-
-  // ─── 상단 요약 카드 ───
-  const summaryHTML = `
-    <div style="background:linear-gradient(135deg,var(--surf2),var(--surf));border-radius:12px;padding:16px;margin-bottom:14px;border:1px solid var(--bdr);">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
-        <div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">총 잔량</div>
-          <div style="font-size:28px;font-weight:800;color:${alertColor};line-height:1;">${totalRemain.toFixed(1)}<span style="font-size:13px;font-weight:500;color:var(--muted);"> kg</span></div>
-        </div>
-        <div style="background:${alertBg};color:${alertColor};padding:5px 11px;border-radius:100px;font-size:11px;font-weight:700;">${stock.alertText}</div>
-      </div>
-      <div style="height:8px;background:var(--bg);border-radius:100px;overflow:hidden;margin-bottom:8px;">
-        <div style="height:100%;width:${barWidth}%;background:${alertColor};transition:width .4s;"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
-        <span>0%</span>
-        <span style="color:${alertColor};font-weight:700;">${pct}%</span>
-        <span>100%</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px;font-size:11px;">
-        <div style="background:var(--bg);padding:8px;border-radius:8px;text-align:center;">
-          <div style="color:var(--muted);font-size:10px;">총 입고</div>
-          <div style="font-weight:800;font-size:14px;margin-top:2px;">${totalIn.toFixed(1)}kg</div>
-        </div>
-        <div style="background:var(--bg);padding:8px;border-radius:8px;text-align:center;">
-          <div style="color:var(--muted);font-size:10px;">총 사용</div>
-          <div style="font-weight:800;font-size:14px;margin-top:2px;">${totalUsed.toFixed(1)}kg</div>
-        </div>
-        <div style="background:var(--bg);padding:8px;border-radius:8px;text-align:center;">
-          <div style="color:var(--muted);font-size:10px;">입고 건수</div>
-          <div style="font-weight:800;font-size:14px;margin-top:2px;">${batches.length}건</div>
-        </div>
-      </div>
-      <div style="margin-top:8px;padding:8px;background:var(--amb-bg);color:var(--amb);border-radius:6px;font-size:11px;text-align:center;">
-        📦 일평균 ${stock.dailyAvg.toFixed(2)}kg · 소진예정 ${stock.exhaustDate}${stock.daysLeft!==null?` (${stock.daysLeft}일 남음)`:''}
-      </div>
-    </div>`;
-
-  // ─── 입고이력별 FIFO 차감 카드 (최근 5건만 표시, 오래된 이력은 숨김) ───
-  const recentBatches = batches.slice(-5);
-  const hiddenCount = Math.max(0, batches.length - recentBatches.length);
-  const batchesHTML = `
-    <div style="font-size:12px;font-weight:700;color:var(--muted);margin:14px 4px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-      📥 입고이력 (빠른 순서대로 차감)
-      <span style="font-size:10px;font-weight:500;background:var(--surf2);color:var(--muted);padding:2px 7px;border-radius:100px;">FIFO 선입선출</span>
-      ${hiddenCount>0?`<span style="font-size:10px;font-weight:500;background:var(--bg);color:var(--hint);padding:2px 7px;border-radius:100px;">최근 5건 · 이전 ${hiddenCount}건 숨김</span>`:''}
-    </div>
-    ${recentBatches.map((b,i)=>{
-      const idx = batches.indexOf(b);
-      const bRatio = b.qty>0 ? b.remain/b.qty : 0;
-      const bPct = (bRatio*100).toFixed(0);
-      const status = b.exhausted ? '소진됨' : (b.used>0 ? '사용중' : '대기');
-      const statusColor = b.exhausted ? 'var(--red)' : (b.used>0 ? 'var(--amb)' : 'var(--grn-dk)');
-      const statusBg    = b.exhausted ? 'var(--red-bg,#FDECEC)' : (b.used>0 ? 'var(--amb-bg)' : 'var(--grn-bg)');
-      const bBarColor = b.exhausted ? 'var(--red)' : (bRatio<0.30 ? 'var(--red)' : (bRatio<0.50 ? 'var(--amb)' : 'var(--grn-dk)'));
-      // 이 batch에서 사용된 발주 내역
-      const consumeList = b.exhaustOrders.length ? `
-        <details style="margin-top:8px;">
-          <summary style="cursor:pointer;font-size:11px;color:var(--muted);user-select:none;">▸ 차감된 발주 ${b.exhaustOrders.length}건 펼치기</summary>
-          <div style="margin-top:6px;padding:8px;background:var(--bg);border-radius:6px;font-size:11px;">
-            ${b.exhaustOrders.map(o=>`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--bdr);"><span>${o.date} · ${o.clientName||('거래처 #'+o.clientId)}</span><strong style="color:var(--red);">−${o.qty.toFixed(1)}kg</strong></div>`).join('')}
-          </div>
-        </details>` : '';
-      return `
-      <div style="background:var(--surf);border:1px solid var(--bdr);border-left:3px solid ${statusColor};border-radius:10px;padding:12px;margin-bottom:8px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <div>
-            <div style="font-size:11px;color:var(--muted);">#${idx+1} · 입고 ${b.inDate}${b.mfgDate?` · 제조 ${b.mfgDate}`:''}</div>
-            <div style="font-size:14px;font-weight:700;margin-top:2px;">${b.qty.toFixed(1)}kg <span style="color:var(--muted);font-weight:400;">→</span> 잔량 <span style="color:${bBarColor};">${b.remain.toFixed(1)}kg</span></div>
-          </div>
-          <div style="background:${statusBg};color:${statusColor};padding:3px 9px;border-radius:100px;font-size:10px;font-weight:700;">${status}</div>
-        </div>
-        <div style="height:5px;background:var(--bg);border-radius:100px;overflow:hidden;">
-          <div style="height:100%;width:${Math.max(2,bPct)}%;background:${bBarColor};transition:width .3s;"></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;">
-          <span>사용 ${b.used.toFixed(1)}kg</span>
-          <span>${bPct}% 잔여</span>
-        </div>
-        ${consumeList}
-      </div>`;
-    }).join('')}`;
-
-  // ─── 푸터 액션 ───
-  const footHTML = `
-    <div style="display:flex;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr);">
-      <button class="btn sm" style="flex:1;" onclick="closeSheet('sh-bean-detail')">닫기</button>
-      <button class="btn sm green" style="flex:1;" onclick="closeSheet('sh-bean-detail');document.getElementById('inv-bean').value='${bean.replace(/'/g,"\\'")}';document.getElementById('inv-in-date').focus();">+ 입고 추가</button>
-    </div>`;
-
-  bodyEl.innerHTML = summaryHTML + batchesHTML + footHTML;
-  document.getElementById('sh-bean-detail').classList.add('open');
-}
+['crm_inv','crm_inv_start'].forEach(k => localStorage.removeItem(k));   // v33: 재고 기능 삭제
 
 // ═══════════════════════════════════════════════════════
 //  FORECAST — 월별 주단위 예상 매출/발주량 & 실제 정확도
@@ -3537,11 +3177,6 @@ function runAIInsights(){
         why:'이탈 점수(0~100) = 주기 대비 경과(최대 55) + 최근 90일 수량 감소(최대 30) + 발주 횟수 감소(최대 15). 60 이상을 표시합니다.'});
     }
 
-    // 5. 재고 경보
-    const stockAlerts=[];
-    BEANS.forEach(b=>{const s=calcBeanStock(b); if(s && s.daysLeft!==null && s.daysLeft<14) stockAlerts.push(`<strong>${b}</strong> 잔여 ${s.remain.toFixed(1)}kg (${s.daysLeft}일분)`);});
-    if(stockAlerts.length) insights.push({icon:'📦',title:'재고 부족 경보 (2주 이내)',items:stockAlerts,color:'var(--red)',why:`재고 탭에 입력한 입고량에서 발주(출고)량을 차감한 잔여 재고를, 최근 30일 일평균 사용량으로 나눈 "남은 일수"가 14일 미만인 원두입니다.`});
-
     // 6. 매출 (단가 입력된 경우)
     const withPrice=baseOrders.filter(o=>o.price>0);
     if(withPrice.length){
@@ -3687,7 +3322,7 @@ function switchPage(name, btn) {
   if (name === 'clients') renderClients();
   if (name === 'orders') renderOrders();
   if (name === 'analytics') renderAnalytics();
-  if (name === 'inventory') renderInventory();
+  if (name === 'unlinked') renderUnlinked();
   if (name === 'settings') { renderNoticeMgmt(); renderHealth(); renderRuleEditor(); renderV31Settings(); }
   // 탭 변경 시 history에 기록
   if (name !== 'home') {
@@ -3753,6 +3388,7 @@ window.addEventListener('popstate', e => {
       else if (tab === 'clients') renderClients();
       else if (tab === 'orders') renderOrders();
       else if (tab === 'analytics') renderAnalytics();
+      else if (tab === 'unlinked') renderUnlinked();
     }
     return;
   }
@@ -3911,8 +3547,8 @@ function openWeekOrders(wkKey, range, startISO, endISO, wNum) {
 // ═══════════════════════════════════════════════════════
 //  v30 CORE — 날짜(KST) · 인덱스 · IndexedDB · 동기화 · 예측 엔진
 // ═══════════════════════════════════════════════════════
-const APP_VERSION = '32.0.0';
-const APP_BUILD   = '2026-12-01';
+const APP_VERSION = '33.0.0';
+const APP_BUILD   = '2026-12-30';
 const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbx1Tqel3145jjoGOZzGRXGiCQAoV_Rx3QniZjXVoGGXms_rnWkCOp1ynDEGUCoHxC2zBA/exec';
 const LEGACY_API_URLS = ['https://script.google.com/macros/s/AKfycby2MgEd72vRd8OnpFgqKNLL_hUyWCIVEX-L_rCwQ9ETsShl__t6ZgwLwmJMK8PHl6Hicw/exec',
   'https://script.google.com/macros/s/AKfycbya6V673E3lHwLdnABAMWIGxift-rG7vGlXc-j3aMJYs80Oc9pcJ4x7psuq8t_BI0nhsQ/exec'];
@@ -4044,7 +3680,7 @@ function normalizeOrder(o){
 function normalizeClientV3(c){
   const n = normalizeClientRecord(c);
   if (n && n.id !== '' && n.id != null && !isNaN(Number(n.id))) n.id = Number(n.id);
-  n.grade = String(c.grade||n.grade||'').trim();
+  if (n) delete n.grade;
   return n;
 }
 function maxId(list){ let m=0; for (const x of list) { const v=Number(x.id)||0; if (v>m) m=v; } return m; }
@@ -4102,7 +3738,7 @@ function saveExtra(){ IDB.set('extra', EXTRA).catch(()=>{}); }
 async function resetAll(){
   if (!confirm('이 기기에 저장된 거래처·발주 데이터를 지웁니다. 구글 시트 원본은 그대로입니다. 진행할까요?')) return;
   try { await IDB.clear(); } catch(e){}
-  ['crm_c','crm_o','crm_inv','crm_notices'].forEach(k => localStorage.removeItem(k));
+  ['crm_c','crm_o','crm_notices'].forEach(k => localStorage.removeItem(k));
   location.reload();
 }
 
@@ -4143,7 +3779,7 @@ async function syncNow(force){
     if (data.error) throw new Error(data.error);
     if (data.unchanged) {
       EXTRA.syncedAt = new Date().toISOString(); saveExtra();
-      setSyncBadge('live'); _lastSyncLabel(); renderToday(); showToast('✅ 시트 변경 없음 — 최신 상태');
+      setSyncBadge('live'); _lastSyncLabel(); renderToday(); await fetchExtras(); showToast('✅ 시트 변경 없음 — 최신 상태');
       return;
     }
     if (Array.isArray(data.productMap)) { EXTRA.productMap = data.productMap; _beanMap = null; _unitMap = null; }
@@ -4174,16 +3810,6 @@ async function syncNow(force){
       if (rawN - orders.length > 0) console.info(`[sync] 빈/불완전 발주 행 ${rawN-orders.length}건 제외`);
       nextOid = maxId(orders)+1;
     }
-    if (Array.isArray(data.inventory)) {
-      const seen = new Set();
-      inventory = data.inventory.map(i => ({
-        id: Number(i.id) || (Date.now()+Math.random()), bean: String(i.bean||'').trim(),
-        inDate: normalizeDate(i.inDate || i.in_date), mfgDate: normalizeDate(i.mfgDate || i.mfg_date), qty: Number(i.qty) || 0
-      })).filter(i => i.bean && i.inDate && i.qty > 0)
-        .filter(i => { const k=String(i.id); if (seen.has(k)) return false; seen.add(k); return true; });
-      nextInvId = maxId(inventory)+1;
-      saveInv();
-    }
     syncBeansFromData();
     if (Array.isArray(data.notices) && data.notices.length) {
       notices = data.notices.map(n => ({ ...n, date: normalizeDate(n.date) || n.date, updatedAt: n.updatedAt ? normalizeDate(n.updatedAt) : n.updatedAt }));
@@ -4193,6 +3819,7 @@ async function syncNow(force){
     EXTRA.version = data.version || ''; EXTRA.syncedAt = new Date().toISOString();
     saveLocal(); saveExtra();
     setSyncBadge('live'); _lastSyncLabel();
+    await fetchExtras();
     refreshAll();
     showToast('✅ 동기화 완료 (거래처 ' + clients.length + '곳, 발주 ' + orders.length.toLocaleString() + '건)');
     maybeLogForecast().catch(() => {});
@@ -4214,7 +3841,7 @@ async function connectGoogle(){
       if (!p.tokenOk) throw new Error('토큰이 맞지 않습니다. 시트 설정 탭의 API_TOKEN 값을 확인하세요');
       showResult('✅ 연결됨 (Apps Script v' + p.api + ')', 'green');
     } else if (p.clients) {
-      showResult('⚠ 이전 버전 Apps Script에 연결됨 — 등급·목표·방문기록은 Code.gs 교체 후 표시됩니다', 'red');
+      showResult('⚠ 이전 버전 Apps Script에 연결됨 — 목표·방문기록은 Code.gs 교체 후 표시됩니다', 'red');
     } else throw new Error(p.error || '응답 형식을 알 수 없습니다');
     await syncNow(true);
   } catch(e) { showResult('❌ 연결 실패: ' + e.message, 'red'); }
@@ -4365,11 +3992,9 @@ function sumActual(cid, s, e){
 }
 
 // ── 대상 거래처 · 백테스트 보정 ──
-let pfGrade = '';
 function fcTargets(){
   if (analyticsClient) { const c = getClient(analyticsClient.id); return c ? [c] : []; }
   let t = filterByManager(clients).filter(c => c.status === 'active');
-  if (pfGrade) t = t.filter(c => (c.grade||'') === pfGrade);
   return t;
 }
 let _calCache = null;
@@ -4380,7 +4005,6 @@ let _calCache = null;
 // ═══════════════════════════════════════════════════════
 let periodForecastSort = 'rev', pfLimit = 100;
 function setPeriodForecastSort(m){ periodForecastSort = m; renderPeriodForecast(); }
-function setPfGrade(g){ pfGrade = g; renderAnalytics(); }
 function renderPeriodForecast(){
   const body = document.getElementById('a-period-forecast');
   if (!body) return;
@@ -4396,7 +4020,6 @@ function renderPeriodForecast(){
     const b = document.getElementById('pf-sort-'+m);
     if (b) { b.style.background = periodForecastSort===m ? 'var(--grn)' : ''; b.style.color = periodForecastSort===m ? '#fff' : ''; }
   });
-  document.querySelectorAll('[data-pfg]').forEach(b => b.classList.toggle('active', b.dataset.pfg === pfGrade));
 
   const S = analyticsDateStart, E = analyticsDateEnd, today = todayYMD(), tmr = tomorrowYMD();
   const periodDays = diffDays(S, E) + 1;
@@ -4410,7 +4033,7 @@ function renderPeriodForecast(){
     if (act.kg === 0 && act.rev === 0 && expKg < 0.05) continue;
     const nextDate = ex.dates[0] || (f && f.nextDue ? businessDay(f.nextDue < tmr ? tmr : f.nextDue) : '');
     rows.push({
-      id:c.id, name:c.name, manager:c.manager||'-', grade:c.grade||'',
+      id:c.id, name:c.name, manager:c.manager||'-',
       cycle:f?.cycle||null, conf:f?.conf||'single', churn:f?.churn??0, pActive:f?.pActive??1,
       actKg:act.kg, actRev:act.rev, actCnt:act.cnt, expKg, expRev, expCnt:ex.cnt,
       totKg:act.kg+expKg, totRev:act.rev+expRev, nextDate, dday: nextDate ? diffDays(today, nextDate) : null
@@ -4425,17 +4048,16 @@ function renderPeriodForecast(){
       const k = String(o.clientId); if (seen.has(k)) continue;
       const c = getClient(o.clientId);
       if (!mgrIn(mgrOfOrder(o))) continue;
-      if (pfGrade && (c?.grade||'') !== pfGrade) continue;
       let r = extra.get(k);
-      if (!r) { r = { id:o.clientId, name:(c?.name || o.clientName || '미등록') + (c ? (c.status==='inactive' ? ' (종료)' : '') : ' (미등록)'), manager:c?.manager || '미지정', grade:c?.grade||'',
+      if (!r) { r = { id:o.clientId, name:(c?.name || o.clientName || '미등록') + (c ? (c.status==='inactive' ? ' (종료)' : '') : ' (미등록)'), manager:c?.manager || '미지정',
         cycle:null, conf:'single', churn:0, pActive:1, actKg:0, actRev:0, actCnt:0, expKg:0, expRev:0, expCnt:0, totKg:0, totRev:0, nextDate:'', dday:null, extra:true }; extra.set(k, r); }
       r.actKg += o.qty||0; r.actRev += o.amount||(o.qty*o.price)||0; r.totKg = r.actKg; r.totRev = r.actRev;
     }
     rows.push(...extra.values());
   }
-  if (!analyticsClient && !pfGrade) {
+  if (!analyticsClient) {
     const inf = inflowForPeriod(filterByManager(clients), S, E, 'pf|' + managerFilter);
-    if (inf.kg > 0.05) rows.push({ id:'', name:'신규·첫 발주 거래처 예상분', manager:'-', grade:'', cycle:null, conf:'single', churn:0, pActive:1,
+    if (inf.kg > 0.05) rows.push({ id:'', name:'신규·첫 발주 거래처 예상분', manager:'-', cycle:null, conf:'single', churn:0, pActive:1,
       actKg:0, actRev:0, actCnt:0, expKg:inf.kg, expRev:inf.rev, expCnt:0, totKg:inf.kg, totRev:inf.rev, nextDate:'', dday:null, inflow:true });
   }
   if (periodForecastSort === 'urgent') rows.sort((a,b) => (a.dday ?? 999) - (b.dday ?? 999));
@@ -4455,7 +4077,7 @@ function renderPeriodForecast(){
   const confDot = r => { const c = CONF_LABEL[r.conf] || CONF_LABEL.single; return `<span style="color:${c[1]};font-weight:700;">● ${c[0]}</span>`; };
 
   body.innerHTML = `
-    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${mgrSel.size?mgrLabelText()+' · ':''}${S} ~ ${E} (${periodDays}일) · ${rows.length}곳${pfGrade?` · ${pfGrade}등급`:''}${risky?` · <span style="color:var(--red);">이탈 위험 ${risky}곳</span>`:''}</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">${mgrSel.size?mgrLabelText()+' · ':''}${S} ~ ${E} (${periodDays}일) · ${rows.length}곳${risky?` · <span style="color:var(--red);">이탈 위험 ${risky}곳</span>`:''}</div>
     <div class="pf-total">
       <div class="pf-total-kg">${Math.round(aKg+eKg).toLocaleString()}<small>kg</small></div>
       <div class="pf-total-rev">₩${fmtKRW(aRev+eRev)}</div>
@@ -4471,7 +4093,7 @@ function renderPeriodForecast(){
       ${rows.slice(0, pfLimit).map(r => `
         <div class="pf-row"${r.inflow ? '' : ` onclick="openOrderDetail(${jsArg(r.id)})"`}>
           <div style="flex:1;min-width:0;">
-            <div class="pf-name">${r.name}${r.grade?` <span class="g-badge g-${r.grade}">${r.grade}</span>`:''}${r.churn>=60?` <span class="churn-badge">이탈위험 ${r.churn}</span>`:''}</div>
+            <div class="pf-name">${r.name}${r.churn>=60?` <span class="churn-badge">이탈위험 ${r.churn}</span>`:''}</div>
             <div class="pf-sub">${r.manager}${r.cycle?` · ${r.cycle}일 주기`:''}${r.nextDate?` · 다음 ${fmtMD(r.nextDate)}${r.dday!=null?(r.dday>=0?` D-${r.dday}`:` ${-r.dday}일 지남`):''}`:''}</div>
             <div class="pf-sub">${r.inflow ? '거래처별로는 예측되지 않는 신규 몫 (최근 6개월 평균)' : r.extra ? '실적만 집계 (예측 제외)' : confDot(r) + (r.pActive<1?` · 발주확률 ${Math.round(r.pActive*100)}%`:'')}</div>
           </div>
@@ -4489,7 +4111,7 @@ function exportPeriodForecast(){
   if (!rows.length) { showToast('내려받을 데이터가 없습니다'); return; }
   const meta = window._pfMetaCache || {};
   const data = rows.map(r => ({
-    거래처명:r.name, 담당자:r.manager, 등급:r.grade, 주기_일:r.cycle||'', 신뢰도:(CONF_LABEL[r.conf]||CONF_LABEL.single)[0],
+    거래처명:r.name, 담당자:r.manager, 주기_일:r.cycle||'', 신뢰도:(CONF_LABEL[r.conf]||CONF_LABEL.single)[0],
     이탈점수:r.churn, 발주확률:Math.round(r.pActive*100)+'%', 다음예상발주일:r.nextDate,
     실적_kg:r1(r.actKg), 실적_원:Math.round(r.actRev), 예측_kg:r1(r.expKg), 예측_원:Math.round(r.expRev),
     합계_kg:r1(r.totKg), 합계_원:Math.round(r.totRev)
@@ -4526,56 +4148,6 @@ function renderCycleAnalysis(){
       간격 범위 ${f.ivMin}~${f.ivMax}일 · 표본 ${f.n - 1}개 · <b style="color:${conf[1]}">${conf[0]}</b><br>
       이탈 점수 <b style="color:${f.churn>=60?'var(--red)':f.churn>=35?'var(--amb)':'var(--grn-dk)'}">${f.churn}</b>/100 · 반품일은 주기 계산에서 제외
     </div>`;
-}
-
-// ── 재고: 예측 출고 기반 소진일 · 입고 권장 · 신선도 ──
-let _beanFc = null;
-function beanForecast30(){
-  const key = _dataVer + '|' + todayYMD();
-  if (_beanFc && _beanFc.key === key) return _beanFc.v;
-  const tmr = tomorrowYMD(), e30 = addDaysYMD(tmr, 29), since = addDaysYMD(todayYMD(), -180);
-  const v = {};
-  for (const c of clients) {
-    if (c.status !== 'active') continue;
-    const ex = expectClient(c.id, tmr, e30, tmr);
-    if (ex.kg <= 0) continue;
-    const share = {}; let tot = 0;
-    for (const o of ordersOf(c.id)) { if (o.date < since || !o.bean || o.qty <= 0) continue; share[o.bean] = (share[o.bean]||0) + o.qty; tot += o.qty; }
-    if (!tot) continue;
-    for (const b in share) v[b] = (v[b]||0) + ex.kg * share[b] / tot;
-  }
-  _beanFc = { key, v };
-  return v;
-}
-function calcBeanStock(bean, baseDate){
-  const fifo = calcInventoryFIFO(bean, baseDate);
-  if (!fifo) return null;
-  const { batches, totalIn, totalUsed, totalRemain, totalShort } = fifo;
-  const remain = totalRemain, ratio = totalIn > 0 ? Math.max(0, remain/totalIn) : 0;
-  let alertLevel = 'ok', alertText = '✓ 정상';
-  if (remain <= 0) { alertLevel = 'danger'; alertText = totalShort > 0 ? `⛔ 재고 부족 (${totalShort.toFixed(1)}kg 초과 출고)` : '⛔ 소진'; }
-  else if (totalIn > 0) {
-    if (ratio < 0.30) { alertLevel = 'danger'; alertText = '⚠ 경고 (30% 미만)'; }
-    else if (ratio < 0.50) { alertLevel = 'warn'; alertText = '⚡ 주의 (50% 미만)'; }
-  }
-  const base = baseDate || todayYMD();
-  const isToday = base === todayYMD();
-  let fc30 = null, method = '최근 30일 평균';
-  if (isToday) { const v = beanForecast30()[bean]; if (v != null) { fc30 = v; method = '거래처 예측 합계'; } }
-  if (fc30 == null) {
-    const cut = addDaysYMD(base, -30);
-    fc30 = orders.filter(o => o.bean === bean && o.date >= cut && o.date <= base).reduce((s,o) => s + (o.qty||0), 0);
-  }
-  const dailyAvg = fc30 / 30;
-  let exhaustDate = '—', daysLeft = null;
-  if (dailyAvg > 0 && remain > 0) { daysLeft = Math.floor(remain/dailyAvg); exhaustDate = addDaysYMD(base, daysLeft); }
-  else if (remain <= 0) { exhaustDate = '소진됨'; daysLeft = 0; }
-  const need30 = Math.max(0, Math.ceil(fc30 - remain));
-  // 신선도: 잔량이 남은 가장 오래된 배치의 제조(로스팅)일 경과
-  const oldest = batches.find(b => b.remain > 0.0001);
-  const freshAge = oldest ? diffDays(oldest.mfgDate || oldest.inDate, base) : null;
-  return { totalIn, used:totalUsed, remain, short:totalShort, ratio, alertLevel, alertText, dailyAvg, exhaustDate, daysLeft,
-           need30, fc30, method, freshAge, batches, latestIn: batches.length ? batches[batches.length-1] : null };
 }
 
 // ═══════════════════════════════════════════════════════
@@ -5198,7 +4770,7 @@ function expectClient(cid, start, end, asOf){
 // ═══════════════════════════════════════════════════════
 const STAGES = {
   ok:    { label:'정상', tone:'var(--grn-dk)', p:0.05 },
-  watch: { label:'관심', tone:'var(--amb)',    p:0.15, due:'DUE_WATCH', act:'안부 전화, 재고·원두 상태 확인' },
+  watch: { label:'관심', tone:'var(--amb)',    p:0.15, due:'DUE_WATCH', act:'안부 전화, 원두 상태 확인' },
   warn:  { label:'경고', tone:'#D85A30',       p:0.30, due:'DUE_WARN',  act:'방문: 추출 점검·장비 상태 확인, 시즌 메뉴 제안' },
   risk:  { label:'위험', tone:'var(--red)',    p:0.55, due:'DUE_RISK',  act:'팀장 공유, 샘플·레시피 가이드 제공, 단가·배송 조건 재검토' },
   churn: { label:'휴면', tone:'var(--muted)',  p:1,    act:'휴면 사유 기록, 재접촉 일정 잡기' },
@@ -5475,7 +5047,7 @@ async function saveRuleSettings(){
 // ═══════════════════════════════════════════════════════
 //  홈
 // ═══════════════════════════════════════════════════════
-function renderHome(){ _renderHomeBase(); renderKPI(); renderPatternCard(); renderToday(); renderChurnBoard(); renderTargets(); }
+function renderHome(){ _renderHomeBase(); renderBasis(); renderKPI(); renderPatternCard(); renderToday(); renderChurnBoard(); renderTargets(); }
 function wonShort(v){ v = Math.round(v||0); return Math.abs(v) >= 1e8 ? (v/1e8).toFixed(1) + '억' : Math.abs(v) >= 1e4 ? Math.round(v/1e4).toLocaleString() + '만' : v.toLocaleString(); }
 function scrollToId(id){ document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' }); }
 
@@ -5510,7 +5082,7 @@ function renderKPI(){
   </div>`;
 }
 
-const _todayOpenV = { due:false, promise:false, stock:false, recontact:false };
+const _todayOpenV = { due:false, promise:false, recontact:false };
 function toggleToday(k){ _todayOpenV[k] = !_todayOpenV[k]; renderToday(); }
 function renderToday(){
   const el = document.getElementById('home-today'); if (!el) return;
@@ -5532,9 +5104,6 @@ function renderToday(){
   }
   due.sort((a,b) => a.nd.localeCompare(b.nd));
   promise.sort((a,b) => (a.p.status === 'broken' ? -1 : 0) - (b.p.status === 'broken' ? -1 : 0) || a.p.pd.localeCompare(b.p.pd));
-  const stock = [];
-  [...new Set(inventory.map(i => i.bean).filter(Boolean))].forEach(b => { const s = calcBeanStock(b); if (s && s.daysLeft !== null && s.daysLeft < 14) stock.push({ b, s }); });
-  stock.sort((a,b) => a.s.daysLeft - b.s.daysLeft);
   const row = (c, sub, right) => `
     <div class="td-row" onclick="openOrderDetail(${jsArg(c.id)})">
       <div style="flex:1;min-width:0;"><div class="td-name">${c.name}</div><div class="td-sub">${sub}</div></div>
@@ -5562,11 +5131,6 @@ function renderToday(){
       `${x.c.manager||'-'} · 약속 ${fmtMD(x.p.pd)}${x.p.status === 'broken' ? ' · <b style="color:var(--red)">약속일 지남</b>' : ''}`, x.p.kg ? `${r1(x.p.kg)}kg` : ''), null)}
     ${group('recontact', '재접촉 예정 (이탈 거래처)', 'var(--muted)', recontact, x => row(x.c,
       `${x.c.manager||'-'} · ${fmtMD(String(x.r.recontact).slice(0,10))} · 사유: ${x.r.reason||'-'}`, ''), null)}
-    ${group('stock', '재고 2주 안 소진', 'var(--amb)', stock, x => `
-      <div class="td-row" onclick="switchPage('inventory', document.querySelector('.ni[onclick*=inventory]'))">
-        <div style="flex:1;"><div class="td-name">${x.b}</div><div class="td-sub">잔량 ${r1(x.s.remain)}kg · ${x.s.exhaustDate} 소진 예상</div></div>
-        <div class="td-right">${x.s.need30>0?`입고 ${x.s.need30}kg`:''}</div>
-      </div>`, null)}
   </div></div>`;
 }
 
@@ -5668,6 +5232,7 @@ function v3DetailBlock(cid){
     </div>
     ${pr.length ? pr.map(p => `<div class="v3-visit">약속 <b>${fmtMD(p.pd)}</b> ${p.kg?r1(p.kg)+'kg':''} · <span style="color:${p.status==='kept'?'var(--grn-dk)':p.status==='broken'?'var(--red)':'var(--amb)'}">${p.status==='kept'?'지킴':p.status==='broken'?'미이행':'대기'}</span></div>`).join('') : ''}
     ${visits.length ? visits.map(v => `<div class="v3-visit"><b>${v.date}</b> <span class="v3-vt">${v.type||''}</span>${v.result?` <span class="v3-vt res">${v.result}</span>`:''} ${v.memo||''}</div>`).join('') : '<div class="no-data">아직 기록이 없습니다</div>'}
+    ${mgrBlockHTML(cid)}
   </div>`;
 }
 function saveVisitV3(cid){
@@ -5808,6 +5373,254 @@ function _seasonFromOrders(){
 }
 
 
+// ═══════════════════════════════════════════════════════
+//  v33: 데이터 기준일 · 미연결 매출 · 담당자 변경 이력
+//  '매출 분석' 시트의 CRM 반영 스크립트(웹 앱)와 통신. 주소는 CRM 설정 탭 SALES_API_URL
+// ═══════════════════════════════════════════════════════
+function escH(s){ return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
+function salesUrl(){ return String(EXTRA.settings?.SALES_API_URL || '').trim(); }
+async function salesPost(action, data, extra){
+  if (!salesUrl()) { showToast("'매출 분석' 시트에 CRM 반영 스크립트를 먼저 설치해 주세요"); return null; }
+  showLoading(action === 'push' ? 'CRM 시트에 반영 중... (1~2분)' : '저장 중...');
+  try {
+    const j = await (await fetch(salesUrl(), { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ action, data, ...(extra||{}) }) })).json();
+    if (!j.ok && !(action === 'push' && j.canForce)) showToast('⚠ ' + (j.error || '저장하지 못했습니다'), 6000);
+    return j;
+  } catch(e) { showToast('⚠ 연결하지 못해 저장되지 않았습니다. 인터넷 연결을 확인해 주세요', 5000); return null; }
+  finally { hideLoading(); }
+}
+/** 동기화 때 미연결 매출·담당자 이력을 함께 받음 */
+async function fetchExtras(){
+  if (!salesUrl()) return;
+  try {
+    const j = await (await fetch(salesUrl() + '?action=extras&v=' + Date.now(), { cache:'no-store' })).json();
+    if (!j.ok) throw new Error(j.error);
+    EXTRA.unmatched = j.unmatched || []; EXTRA.mgrHist = j.mgrHist || []; EXTRA.push = { ...(j.lastPush||{}), error: j.lastError || '', dirty: !!j.dirty };
+    EXTRA.extrasErr = '';
+  } catch(e) { EXTRA.extrasErr = String(e.message || e); }
+  saveExtra(); renderBasis(); paintUnlinkedBadge();
+  if (document.getElementById('page-unlinked').classList.contains('active')) renderUnlinked();
+}
+
+// ── 홈: 데이터 기준일 ──
+function dataBasis(){ let m = ''; const t = todayYMD(); for (const o of orders) if (o.date && o.date > m && o.date <= t) m = o.date; return m; }
+function renderBasis(){
+  const el = document.getElementById('home-basis'); if (!el) return;
+  if (!EXTRA.syncedAt) { el.innerHTML = ''; return; }
+  const b = dataBasis(), n = b ? daysAgo(b) : null, late = n !== null && n >= 3;
+  const at = EXTRA.push?.at || EXTRA.settings?.LAST_PUSH_AT || '', u = unmatchedList();
+  const hm = s => String(s).slice(5, 16).replace('-', '/');
+  el.innerHTML = `<div class="card basis${late ? ' late' : ''}">
+    <div class="basis-main">
+      <div><div class="basis-l">ERP 데이터 기준일</div>
+        <div class="basis-v">${b ? `${b.replace(/-/g, '.')} <small>(${'일월화수목금토'[weekday(b)]}) 까지</small>` : '-'}</div></div>
+      <button class="btn sm" onclick="syncNow()">동기화</button>
+    </div>
+    <div class="basis-s">${n === 0 ? '오늘 자료까지 들어와 있습니다' : `${n}일 전 자료입니다${late ? '. ERP 로우데이터를 최신으로 붙여넣어 주세요' : ''}`}${at ? ` · 시트 반영 ${escH(hm(at))}` : ''} · 앱 동기화 ${escH(syncAgeLabel())}</div>
+    ${EXTRA.push?.error ? `<div class="basis-err">최근 시트 반영이 중단됐습니다: ${escH(String(EXTRA.push.error).split('\n')[0])}</div>` : ''}
+    ${u.length ? `<button class="basis-link" onclick="goUnlinked('sales')">거래처와 연결 안 된 매출 <b>${u.length}곳 · ₩${wonShort(u.reduce((s,x)=>s+x.amt,0))}</b> ›</button>` : ''}
+  </div>`;
+}
+
+// ── 미연결 탭 ──
+let _ulTab = 'sales', _ulOpen = '', _ulMore = false;
+function unmatchedList(){
+  if (salesUrl() && Array.isArray(EXTRA.unmatched)) return EXTRA.unmatched;
+  const g = new Map();                               // 스크립트 연결 전에는 앱이 받은 발주에서 계산
+  for (const o of orders) {
+    if (o.clientId !== '' && o.clientId != null) continue;
+    const k = String(o.clientName||'').trim(); if (!k) continue;
+    const x = g.get(k) || { name:k, keys:[], cnt:0, qty:0, amt:0, first:o.date, last:o.date, prods:[], people:[] };
+    x.cnt++; x.qty += o.ea||0; x.amt += o.amount||0; if (o.date < x.first) x.first = o.date; if (o.date > x.last) x.last = o.date;
+    if (o.bean && !x.prods.includes(o.bean)) x.prods.push(o.bean);
+    g.set(k, x);
+  }
+  return [...g.values()].sort((a,b) => b.amt - a.amt);
+}
+/** 담당자나 이름이 비어 있는데 매출이 있는 거래처 */
+function noInfoList(){
+  return clients.filter(c => c.status === 'active' && (!String(c.manager||'').trim() || String(c.name).startsWith('이름미확인_')))
+    .map(c => { const s = stats(c.id), l = lastOrder(c.id); return { c, n:s.n, amt:s.rev, last:l ? l.date : '' }; })
+    .filter(x => x.n).sort((a,b) => b.last.localeCompare(a.last));
+}
+function paintUnlinkedBadge(){
+  const b = document.getElementById('ul-badge'); if (!b) return;
+  const n = EXTRA.syncedAt ? unmatchedList().length : 0; b.textContent = n; b.style.display = n ? '' : 'none';
+}
+function goUnlinked(t){ _ulTab = t; _ulOpen = ''; switchPage('unlinked', document.querySelector('.ni[onclick*="\'unlinked\'"]')); }
+function setUlTab(t){ _ulTab = t; _ulOpen = ''; _ulMore = false; renderUnlinked(); }
+function toggleUl(k){ _ulOpen = _ulOpen === k ? '' : k; renderUnlinked(); }
+function _mgrOptions(){ return [...new Set(clients.map(c => String(c.manager||'').trim()).filter(m => m && m !== '미매칭'))].sort().map(m => `<option value="${escH(m)}">`).join(''); }
+
+function renderUnlinked(){
+  const el = document.getElementById('unlinked-body'); if (!el) return;
+  const U = unmatchedList(), N = noInfoList(), on = !!salesUrl();
+  const f = (id, label, val, attr) => `<label class="ul-f${/address|memo/.test(id) ? ' wide' : ''}"><span>${label}</span><input id="ul-${id}" value="${escH(val||'')}" ${attr||''} autocomplete="off"></label>`;
+  const saleRow = x => {
+    const open = _ulOpen === 's:' + x.name;
+    return `<div class="ul-item${open ? ' open' : ''}">
+      <button class="ul-head" onclick="toggleUl(${jsArg('s:' + x.name)})" aria-expanded="${open}">
+        <span class="ul-name">${escH(x.name)}</span><span class="ul-amt">₩${fmtKRW(x.amt)}</span>
+        <span class="ul-sub">${x.cnt}건 · ${x.first === x.last ? fmtMD(x.last) : fmtMD(x.first) + ' ~ ' + fmtMD(x.last)} · ${escH(x.prods.slice(0,2).join(', '))}${x.prods.length > 2 ? ` 외 ${x.prods.length-2}` : ''}</span></button>
+      ${open ? `<div class="ul-form">
+        ${x.people?.length || x.keys?.length ? `<div class="ul-hint">${x.people?.length ? 'ERP 주문자·수취인: ' + escH(x.people.join(', ')) : ''}${x.keys?.length ? `${x.people?.length ? ' · ' : ''}ERP 코드: ${escH(x.keys.join(', '))}` : ''}</div>` : ''}
+        ${f('code', '거래처코드 (필수)', '', 'inputmode="numeric" list="ul-codes" oninput="ulCodeInput(this.value)" placeholder="숫자"')}
+        ${f('name', '거래처명', x.name.startsWith('(거래처명 없음)') ? '' : x.name)}
+        ${f('manager', '담당자', '', 'list="ul-mgrs"')}${f('phone', '연락처', '', 'inputmode="tel"')}
+        ${f('address', '주소', '')}${f('memo', '특이사항', '')}
+        <div class="ul-msg" id="ul-msg"></div>
+        <button class="btn primary" onclick="saveUnlinked(${jsArg(x.name)})"${on ? '' : ' disabled'}>저장하고 연결</button></div>` : ''}
+    </div>`;
+  };
+  const infoRow = x => {
+    const k = 'c:' + x.c.id, open = _ulOpen === k, c = x.c;
+    return `<div class="ul-item${open ? ' open' : ''}">
+      <button class="ul-head" onclick="toggleUl(${jsArg(k)})" aria-expanded="${open}">
+        <span class="ul-name">${escH(c.name)}</span><span class="ul-amt">₩${fmtKRW(x.amt)}</span>
+        <span class="ul-sub">코드 ${escH(c.id)} · ${c.manager ? '담당 ' + escH(c.manager) : '담당자 없음'} · 마지막 발주 ${fmtMD(x.last)}</span></button>
+      ${open ? `<div class="ul-form">
+        ${f('name', '거래처명', c.name.startsWith('이름미확인_') ? '' : c.name)}
+        ${f('manager', '담당자', c.manager, c.manager ? 'disabled' : 'list="ul-mgrs"')}${f('phone', '연락처', c.phone, 'inputmode="tel"')}
+        ${f('address', '주소', c.address)}${f('memo', '특이사항', c.memo)}
+        <button class="btn primary" onclick="saveNoInfo(${jsArg(c.id)})"${on ? '' : ' disabled'}>저장</button></div>` : ''}
+    </div>`;
+  };
+  const L = _ulTab === 'sales' ? U : N, shown = _ulMore ? L : L.slice(0, 30);
+  el.innerHTML = `
+    ${!on ? `<div class="sync-hint" style="display:block;">아직 입력한 내용을 시트에 저장할 수 없습니다. '매출 분석' 시트에 CRM 반영 스크립트를 설치하고, 메뉴 CRM → [CRM 앱 연결 주소 저장]까지 마친 뒤 설정 탭에서 [전체 다시 받기]를 눌러 주세요.</div>`
+      : EXTRA.extrasErr ? `<div class="sync-hint" style="display:block;">미연결 목록을 새로 받지 못했습니다 (${escH(EXTRA.extrasErr)}). 아래는 지난번에 받은 목록입니다.</div>` : ''}
+    <div class="chips-x" style="margin-bottom:10px;">
+      <span class="chip${_ulTab==='sales'?' active':''}" onclick="setUlTab('sales')">미연결 매출 ${U.length}</span>
+      <span class="chip${_ulTab==='info'?' active':''}" onclick="setUlTab('info')">담당자·이름 없는 거래처 ${N.length}</span>
+    </div>
+    <div class="ul-note">${_ulTab === 'sales'
+      ? 'ERP 매출은 있는데 거래처코드를 찾지 못한 곳입니다. 코드를 넣으면 지난 매출과 앞으로의 매출이 모두 그 거래처로 연결됩니다.'
+      : '매출이 있는데 담당자나 거래처명이 비어 있는 곳입니다. 담당자를 넣으면 비어 있던 지난 매출에도 채워집니다.'}</div>
+    ${L.length ? `<div class="card ul-list">${shown.map(_ulTab === 'sales' ? saleRow : infoRow).join('')}</div>` : `<div class="empty">${_ulTab === 'sales' ? '모든 매출이 거래처와 연결되어 있습니다' : '비어 있는 거래처가 없습니다'}</div>`}
+    ${L.length > shown.length ? `<button class="td-more" onclick="_ulMore=true;renderUnlinked()">${L.length - shown.length}곳 더 보기</button>` : ''}
+    ${on ? `<div class="card"><div class="card-bd ul-push"><div><b>시트에 바로 반영</b><div class="td-sub" style="white-space:normal;">저장한 내용은 10분 안에 매출실적과 발주 탭에 자동으로 반영됩니다. 급하면 바로 반영하세요.</div></div><button class="btn sm green" onclick="pushNow()">지금 반영</button></div></div>` : ''}
+    <datalist id="ul-codes">${_ulOpen.startsWith('s:') ? clients.map(c => `<option value="${escH(c.id)}">${escH(c.name)}${c.manager ? ' · ' + escH(c.manager) : ''}</option>`).join('') : ''}</datalist>
+    <datalist id="ul-mgrs">${_mgrOptions()}</datalist>`;
+  paintUnlinkedBadge();
+}
+const _ulVal = k => (document.getElementById('ul-' + k)?.value || '').trim();
+/** 이미 있는 코드를 넣으면 등록된 정보를 채워 보여 줌 */
+function ulCodeInput(v){
+  const c = getClient(String(v).trim()), msg = document.getElementById('ul-msg'), m = document.getElementById('ul-manager');
+  if (c) {
+    ['name','manager','phone','address','memo'].forEach(k => { const i = document.getElementById('ul-' + k); if (i) i.value = c[k] || ''; });
+    m.disabled = !!c.manager;
+    msg.textContent = `이미 등록된 거래처입니다: ${c.name}${c.manager ? ' (담당 ' + c.manager + ')' : ''}`; msg.className = 'ul-msg ok';
+  } else {
+    m.disabled = false;
+    msg.textContent = /^\d{3,}$/.test(String(v).trim()) ? '새 거래처로 등록됩니다. 거래처명과 담당자를 확인해 주세요' : ''; msg.className = 'ul-msg';
+  }
+}
+function _applyClientLocal(code, d, first){
+  const id = Number(code); let c = getClient(id);
+  if (!c) { c = normalizeClientV3({ id, name:d.name, openDate:first||'', manager:'', phone:'', beans:[], cycle:'custom', status:'active', memo:'' }); clients.push(c); }
+  ['name','manager','phone','address','memo'].forEach(k => { if (d[k]) c[k] = d[k]; });
+  return c;
+}
+async function saveUnlinked(erpName){
+  const d = { erpName, code:_ulVal('code'), name:_ulVal('name'), manager:_ulVal('manager'), phone:_ulVal('phone'), address:_ulVal('address'), memo:_ulVal('memo') };
+  if (!/^\d+$/.test(d.code)) { showToast('거래처코드를 숫자로 입력해 주세요'); return; }
+  if (!getClient(d.code) && !d.name) { showToast('새 거래처입니다. 거래처명을 입력해 주세요'); return; }
+  const j = await salesPost('saveUnmatched', d); if (!j || !j.ok) return;
+  const u = (EXTRA.unmatched||[]).find(x => x.name === erpName);
+  EXTRA.unmatched = (EXTRA.unmatched||[]).filter(x => x.name !== erpName);
+  const c = _applyClientLocal(d.code, d, u?.first);
+  for (const o of orders) if ((o.clientId === '' || o.clientId == null) && String(o.clientName||'').trim() === erpName) { o.clientId = c.id; o.clientName = c.name; delete o.mgr; }
+  saveLocal(); saveExtra(); _ulOpen = ''; refreshAll(); renderUnlinked();
+  showToast(`${c.name}(으)로 연결했습니다`);
+}
+async function saveNoInfo(id){
+  const c = getClient(id); if (!c) return;
+  const d = { code:String(id), name:_ulVal('name'), manager:_ulVal('manager'), phone:_ulVal('phone'), address:_ulVal('address'), memo:_ulVal('memo') };
+  if (!d.name && !d.manager) { showToast('거래처명이나 담당자를 입력해 주세요'); return; }
+  const j = await salesPost('saveClientInfo', d); if (!j || !j.ok) return;
+  const had = !!c.manager; _applyClientLocal(id, d);
+  if (!had && d.manager) for (const o of ordersOf(id)) if (!o.mgr) delete o.mgr;
+  saveLocal(); _ulOpen = ''; refreshAll(); renderUnlinked(); showToast('저장했습니다');
+}
+async function pushNow(force){
+  const j = await salesPost('push', null, force ? { force:true } : null); if (!j) return;
+  if (!j.ok) {
+    if (j.canForce && !force && confirm('확인이 필요합니다\n\n' + j.error + '\n\n그래도 반영할까요?')) return pushNow(true);
+    if (j.canForce) showToast('반영하지 않았습니다'); return;
+  }
+  await syncNow(true);
+}
+
+// ── 담당자 변경 이력 ──
+function histOf(cid){ return (EXTRA.mgrHist||[]).filter(h => String(h.code) === String(cid)); }
+const MGR_REASONS = ['담당 지역 조정', '인사 이동·퇴사', '거래처 요청', '신규 배정', '팀 간 이관', '기타'];
+let _mhEdit = '';
+function _tenureText(h, c){
+  const s = h.start || (c && c.openDate ? `${c.openDate} 개설` : '처음'), e = h.end || '현재';
+  return `${escH(s)} ~ ${escH(e)}`;
+}
+function mgrBlockHTML(cid){
+  const c = getClient(cid); if (!c) return '';
+  const H = histOf(cid), on = !!salesUrl(), today = todayYMD();
+  const list = H.length ? [...H].reverse().map(h => `<div class="mh-row${h.last ? ' now' : ''}">
+      <div class="mh-top"><b>${escH(h.manager)}</b><span>${_tenureText(h, c)}</span>${on ? `<button class="btn xs" onclick="editMgr(${jsArg(cid)},${jsArg(h.id)})">${_mhEdit === h.id ? '닫기' : '수정'}</button>` : ''}</div>
+      ${h.reason ? `<div class="mh-sub">사유: ${escH(h.reason)}</div>` : ''}<div class="mh-sub">기록 ${escH(h.at)} · ${escH(h.kind)}</div>
+      ${_mhEdit === h.id ? `<div class="v3-visit-form mh-form">
+        <label>담당자<input id="mh-e-mgr" list="mh-mgrs" value="${escH(h.manager)}"></label>
+        <label>시작일<input type="date" id="mh-e-start" value="${escH(h.start)}" max="${today}"></label>
+        ${h.last ? '' : `<label>종료일<input type="date" id="mh-e-end" value="${escH(h.end)}" max="${today}"></label>`}
+        <label class="wide">사유<input id="mh-e-reason" value="${escH(h.reason)}"></label>
+        <button class="btn sm primary" onclick="saveMgrEdit(${jsArg(cid)},${jsArg(h.id)})">수정 저장</button></div>` : ''}
+    </div>`).join('') : `<div class="mh-row now"><div class="mh-top"><b>${escH(c.manager || '담당자 없음')}</b><span>변경 기록 없음</span></div></div>`;
+  return `<div class="mini-l" style="margin:14px 0 6px;">담당자 이력</div>${list}
+    <details class="mh-add"><summary>담당자 변경 등록</summary>
+      <div class="v3-visit-form mh-form">
+        <label>새 담당자<input id="mh-mgr" list="mh-mgrs" placeholder="이름"></label>
+        <label>시작일<input type="date" id="mh-start" value="${today}" max="${today}"></label>
+        <label>사유<select id="mh-reason">${MGR_REASONS.map(r => `<option>${r}</option>`).join('')}</select></label>
+        <label>메모<input id="mh-memo" placeholder="선택"></label>
+        <button class="btn sm primary" onclick="saveMgrChange(${jsArg(cid)})"${on ? '' : ' disabled'}>변경 저장</button>
+      </div>
+      <div class="ul-note" style="margin:0;">${on ? '시작일 전 매출은 이전 담당자, 시작일부터는 새 담당자 실적으로 잡힙니다.' : "'매출 분석' 시트에 CRM 반영 스크립트를 설치하면 저장할 수 있습니다."}</div>
+    </details><datalist id="mh-mgrs">${_mgrOptions()}</datalist>`;
+}
+function editMgr(cid, id){ _mhEdit = _mhEdit === id ? '' : id; openOrderDetail(cid); }
+async function saveMgrChange(cid){
+  const v = id => (document.getElementById(id)?.value || '').trim(), c = getClient(cid); if (!c) return;
+  const to = v('mh-mgr'), start = v('mh-start'), reason = v('mh-reason') + (v('mh-memo') ? ' · ' + v('mh-memo') : '');
+  if (!to) { showToast('새 담당자를 입력해 주세요'); return; }
+  if (!start) { showToast('시작일을 입력해 주세요'); return; }
+  const j = await salesPost('saveMgrChange', { code:String(cid), manager:to, start, reason }); if (!j || !j.ok) return;
+  const old = c.manager || '';
+  for (const o of ordersOf(cid)) { const eff = o.date >= start ? to : (o.mgr !== undefined ? o.mgr : old); if (eff === to) delete o.mgr; else o.mgr = eff; }
+  c.manager = to; EXTRA.mgrHist = j.hist || EXTRA.mgrHist;
+  saveLocal(); saveExtra(); refreshAll(); openOrderDetail(cid);
+  showToast(`담당자를 ${old || '미지정'}에서 ${to}(으)로 바꿨습니다`);
+}
+async function saveMgrEdit(cid, id){
+  const v = k => (document.getElementById(k)?.value || '').trim(), h = histOf(cid).find(x => x.id === id), c = getClient(cid);
+  const j = await salesPost('editMgrHist', { id, manager:v('mh-e-mgr'), start:v('mh-e-start'), end:v('mh-e-end'), reason:v('mh-e-reason') }); if (!j || !j.ok) return;
+  if (h && h.last && c && v('mh-e-mgr')) c.manager = v('mh-e-mgr');
+  EXTRA.mgrHist = j.hist || EXTRA.mgrHist; _mhEdit = '';
+  saveLocal(); saveExtra(); refreshAll(); openOrderDetail(cid); showToast('이력을 고쳤습니다. 매출 담당자는 시트 반영 후 동기화하면 바뀝니다', 4500);
+}
+/** 거래처 탭: 전체 이력 보기 */
+function openMgrHist(){ const q = document.getElementById('mh-q'); if (q) q.value = ''; renderMgrHist(); document.getElementById('sh-mgr-hist').classList.add('open'); }
+function renderMgrHist(){
+  const el = document.getElementById('mh-list'); if (!el) return;
+  const q = (document.getElementById('mh-q')?.value || '').trim().toLowerCase(), g = new Map();
+  for (const h of (EXTRA.mgrHist||[])) { const k = String(h.code); if (!g.has(k)) g.set(k, []); g.get(k).push(h); }
+  const L = [...g.entries()].map(([k, hs]) => ({ k, hs, c:getClient(k), at:hs.reduce((m,h) => h.at > m ? h.at : m, '') }))
+    .filter(x => !q || [x.k, x.c?.name, ...x.hs.map(h => h.name + ' ' + h.manager + ' ' + h.reason)].join(' ').toLowerCase().includes(q)).sort((a,b) => b.at.localeCompare(a.at));
+  el.innerHTML = L.length ? L.slice(0, 200).map(x => `<div class="mh-card" onclick="closeSheet('sh-mgr-hist');setTimeout(()=>openOrderDetail(${jsArg(Number(x.k))}),250)">
+      <div class="td-name">${escH(x.c?.name || x.hs[0].name)} <span class="mh-code">${escH(x.k)}</span></div>
+      ${[...x.hs].reverse().map(h => `<div class="mh-line"><b>${escH(h.manager)}</b><span>${_tenureText(h, x.c)}</span>${h.reason ? `<em>${escH(h.reason)}</em>` : ''}</div>`).join('')}
+      <div class="mh-sub">마지막 기록 ${escH(x.at)}</div></div>`).join('')
+    : `<div class="no-data" style="padding:24px 0;">${q ? '찾는 이력이 없습니다' : '아직 담당자 변경 기록이 없습니다. 거래처를 눌러 [담당자 변경 등록]에서 남길 수 있습니다'}</div>`;
+}
+
+
 bootV3();
 _paintFilterBtns();
 </script>
@@ -5834,13 +5647,11 @@ _paintFilterBtns();
   button[onclick*="editNotice"],
   button[onclick*="deleteNotice"] { display:none !important; }
 
-  /* 재고 입고 기록 삭제 숨김 */
-  button[onclick*="deleteInventory"] { display:none !important; }
 </style>
 <script>
 (function(){
   // 모든 수정/삭제 함수를 안내 토스트로 차단
-  const blocked = ['deleteClient','deleteOrder','deleteNotice','deleteInventory',
+  const blocked = ['deleteClient','deleteOrder','deleteNotice',
                    'editNotice','openEditClient','openEditOrder'];
   const block = function(){
     if (typeof showToast === 'function') showToast('🔒 읽기 전용 모드 — 수정/삭제가 비활성화되었습니다');
